@@ -1,28 +1,308 @@
-#BHAVYANSH HOMEOPATHY
 
-Homeopathic Clinic Management Software
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhavyansh Homeopathy Clinic</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f4;color:#263238}
+header{background:#176b57;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0}
+nav{display:flex;flex-wrap:wrap;background:#104d40}
+nav button{flex:1;padding:13px 7px;border:0;background:transparent;color:white;font-size:14px}
+nav button:hover{background:#27836c}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:10px;box-shadow:0 2px 8px #0001}
+h2{color:#176b57;margin-top:0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+label{font-weight:bold;font-size:14px}
+.action{background:#176b57;color:white;border:0;padding:12px 18px;border-radius:6px;margin:4px;cursor:pointer}
+.secondary{background:#546e7a}
+.danger{background:#b83232}
+.patient{border:1px solid #ddd;padding:12px;margin:9px 0;border-radius:7px}
+.small{font-size:13px;color:#667}
+footer{text-align:center;padding:20px;color:#666}
+.tab{display:none}
+.tab.active{display:block}
+@media print{
+ nav,.no-print,footer{display:none!important}
+ body{background:white}
+ .tab{display:none!important}
+ #prescription{display:block!important}
+ #prescription .card{box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
 
-Developed for Dr. Sunil Kumar Meena.
+<header>
+<h1>BHAVYANSH HOMEOPATHY</h1>
+<p>Homeopathic Clinic Management Software</p>
+<p>Dr. Sunil Kumar Meena</p>
+</header>
 
-Features
+<nav class="no-print">
+<button onclick="showTab('home')">Home</button>
+<button onclick="showTab('register')">Registration</button>
+<button onclick="showTab('records')">Patients</button>
+<button onclick="showTab('prescription')">Prescription</button>
+</nav>
 
-- Patient Registration
-- Patient Records
-- Case History
-- Homeopathic Repertory
-- Materia Medica
-- Prescription Generator
-- PDF Prescription Download
-- Patient Search
-- Hindi and English Language
-- Mobile and Computer Support
+<main>
 
-Clinic Details
+<section id="home" class="tab active">
+<div class="card">
+<h2>Welcome to Bhavyansh Homeopathy</h2>
+<p>Clinic Management System</p>
+<p>Patient Registration | Case History | Patient Records | Prescription</p>
+<button class="action" onclick="showTab('register')">+ New Patient</button>
+<button class="action secondary" onclick="showTab('records')">View Patients</button>
+</div>
+<div class="card">
+<h2>Dashboard</h2>
+<p>Total Registered Patients: <strong id="total">0</strong></p>
+</div>
+</section>
 
-Clinic: BHAVYANSH HOMEOPATHY
+<section id="register" class="tab">
+<div class="card">
+<h2>Patient Registration / मरीज पंजीकरण</h2>
+<form id="patientForm">
+<label>Patient Name / मरीज का नाम</label>
+<input id="name" required>
 
-Doctor: Dr. Sunil Kumar Meena
+<label>Age / उम्र</label>
+<input id="age" type="number" min="0">
 
-Project Goal
+<label>Gender / लिंग</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
 
-A simple and user-friendly homeopathic clinic management system. Bhavyansh-clinic-
+<label>Mobile Number / मोबाइल नंबर</label>
+<input id="mobile" type="tel">
+
+<label>Address / पता</label>
+<textarea id="address"></textarea>
+
+<label>Main Complaint / मुख्य शिकायत</label>
+<textarea id="complaint" required></textarea>
+
+<label>Case History / केस हिस्ट्री</label>
+<textarea id="history"></textarea>
+
+<label>Duration / बीमारी की अवधि</label>
+<input id="duration">
+
+<label>Previous Treatment / पूर्व उपचार</label>
+<textarea id="previous"></textarea>
+
+<button class="action" type="submit">Save Patient</button>
+</form>
+</div>
+</section>
+
+<section id="records" class="tab">
+<div class="card">
+<h2>Patient Records / मरीज रिकॉर्ड</h2>
+<input id="search" placeholder="Search by name or mobile..." oninput="renderPatients()">
+<div id="patientList"></div>
+</div>
+</section>
+
+<section id="prescription" class="tab">
+<div class="card no-print">
+<h2>Prescription Generator</h2>
+<label>Select Patient</label>
+<select id="presPatient" onchange="loadPatient()">
+<option value="">Select patient</option>
+</select>
+
+<label>Diagnosis / Diagnosis</label>
+<textarea id="diagnosis"></textarea>
+
+<label>Medicine Name / दवा का नाम</label>
+<input id="medicine" placeholder="Medicine name">
+
+<label>Potency</label>
+<input id="potency" placeholder="e.g. 30C">
+
+<label>Dose / खुराक</label>
+<input id="dose" placeholder="As prescribed">
+
+<label>Frequency / कितनी बार</label>
+<input id="frequency" placeholder="As prescribed">
+
+<label>Duration / अवधि</label>
+<input id="medDuration">
+
+<label>Advice / सलाह</label>
+<textarea id="advice"></textarea>
+
+<button class="action" onclick="makePrescription()">Generate Prescription</button>
+</div>
+
+<div id="printArea" style="display:none">
+<div class="card">
+<div style="text-align:center;border-bottom:2px solid #176b57;padding-bottom:12px">
+<h1>BHAVYANSH HOMEOPATHY</h1>
+<h3>Dr. Sunil Kumar Meena</h3>
+<p>Homeopathic Clinic</p>
+</div>
+<h2 style="text-align:center">PRESCRIPTION</h2>
+<p>Date: <span id="pDate"></span></p>
+<p>Patient Name: <span id="pName"></span></p>
+<p>Age: <span id="pAge"></span> &nbsp; Gender: <span id="pGender"></span></p>
+<p>Mobile: <span id="pMobile"></span></p>
+<hr>
+<h3>Diagnosis / शिकायत</h3>
+<p id="pDiagnosis"></p>
+<h3>Medicine / दवा</h3>
+<p id="pMedicine"></p>
+<p>Potency: <span id="pPotency"></span></p>
+<p>Dose: <span id="pDose"></span></p>
+<p>Frequency: <span id="pFrequency"></span></p>
+<p>Duration: <span id="pDuration"></span></p>
+<h3>Advice</h3>
+<p id="pAdvice"></p>
+<br><br>
+<p style="text-align:right">Doctor's Signature</p>
+<hr>
+<p style="text-align:center">Thank you for visiting Bhavyansh Homeopathy</p>
+</div>
+<button class="action no-print" onclick="window.print()">Print / Save PDF</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+BHAVYANSH HOMEOPATHY | Clinic Management Software
+</footer>
+
+<script>
+let patients=JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
+
+function saveData(){
+ localStorage.setItem("bhavyanshPatients",JSON.stringify(patients));
+}
+
+function showTab(id){
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="records")renderPatients();
+ if(id==="prescription")updatePatientOptions();
+}
+
+document.getElementById("patientForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const patient={
+ id:Date.now(),
+ name:name.value.trim(),
+ age:age.value,
+ gender:gender.value,
+ mobile:mobile.value,
+ address:address.value,
+ complaint:complaint.value,
+ history:history.value,
+ duration:duration.value,
+ previous:previous.value,
+ date:new Date().toLocaleDateString()
+ };
+ patients.push(patient);
+ saveData();
+ this.reset();
+ alert("Patient saved successfully!");
+ updateDashboard();
+ showTab("records");
+});
+
+function updateDashboard(){
+ document.getElementById("total").textContent=patients.length;
+}
+
+function renderPatients(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=document.getElementById("patientList");
+ list.innerHTML="";
+ let filtered=patients.filter(p=>
+ p.name.toLowerCase().includes(q)||(p.mobile||"").includes(q)
+ );
+ filtered.forEach(p=>{
+ let div=document.createElement("div");
+ div.className="patient";
+ let title=document.createElement("strong");
+ title.textContent=p.name;
+ let details=document.createElement("p");
+ details.textContent="Age: "+p.age+" | Mobile: "+p.mobile+" | Complaint: "+p.complaint;
+ let btn=document.createElement("button");
+ btn.className="action";
+ btn.textContent="Create Prescription";
+ btn.onclick=()=>{showTab("prescription");document.getElementById("presPatient").value=p.id;loadPatient()};
+ let del=document.createElement("button");
+ del.className="action danger";
+ del.textContent="Delete";
+ del.onclick=()=>deletePatient(p.id);
+ div.append(title,details,btn,del);
+ list.appendChild(div);
+ });
+ if(!filtered.length)list.textContent="No patients found.";
+}
+
+function deletePatient(id){
+ if(confirm("Delete this patient record?")){
+ patients=patients.filter(p=>p.id!==id);
+ saveData();
+ renderPatients();
+ updateDashboard();
+ }
+}
+
+function updatePatientOptions(){
+ let select=document.getElementById("presPatient");
+ select.innerHTML='<option value="">Select patient</option>';
+ patients.forEach(p=>{
+ let option=document.createElement("option");
+ option.value=p.id;
+ option.textContent=p.name+" - "+p.mobile;
+ select.appendChild(option);
+ });
+}
+
+function loadPatient(){
+ let p=patients.find(x=>x.id==document.getElementById("presPatient").value);
+ if(!p)return;
+ document.getElementById("diagnosis").value=p.complaint;
+}
+
+function makePrescription(){
+ let p=patients.find(x=>x.id==document.getElementById("presPatient").value);
+ if(!p){alert("Please select a patient");return;}
+ const fields={
+ pDate:new Date().toLocaleDateString(),
+ pName:p.name,
+ pAge:p.age,
+ pGender:p.gender,
+ pMobile:p.mobile,
+ pDiagnosis:document.getElementById("diagnosis").value,
+ pMedicine:document.getElementById("medicine").value,
+ pPotency:document.getElementById("potency").value,
+ pDose:document.getElementById("dose").value,
+ pFrequency:document.getElementById("frequency").value,
+ pDuration:document.getElementById("medDuration").value,
+ pAdvice:document.getElementById("advice").value
+ };
+ Object.entries(fields).forEach(([id,value])=>{
+ document.getElementById(id).textContent=value||"-";
+ });
+ document.getElementById("printArea").style.display="block";
+}
+updateDashboard();
+</script>
+</body>
+</html>
