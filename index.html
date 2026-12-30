@@ -1,308 +1,286 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhavyansh Homeopathy Clinic</title>
+<title>BHAVYANSH HOMEOPATHY</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#f1f5f4;color:#263238}
-header{background:#176b57;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0}
-nav{display:flex;flex-wrap:wrap;background:#104d40}
-nav button{flex:1;padding:13px 7px;border:0;background:transparent;color:white;font-size:14px}
-nav button:hover{background:#27836c}
-main{max-width:850px;margin:auto;padding:15px}
-.card{background:white;padding:18px;margin:14px 0;border-radius:10px;box-shadow:0 2px 8px #0001}
-h2{color:#176b57;margin-top:0}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+body{font-family:Arial,sans-serif;margin:0;background:#f2f5f7;color:#243447}
+header{background:#176b55;color:white;padding:22px 12px;text-align:center}
+header h2{margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:5px;padding:10px;background:#fff;justify-content:center}
+button{padding:11px 15px;border:0;border-radius:6px;background:#176b55;color:white;cursor:pointer;margin:3px}
+button:hover{opacity:.85}
+main{max-width:950px;margin:15px auto;padding:12px}
+section{display:none;background:white;padding:18px;border-radius:10px;margin-bottom:15px}
+section.active{display:block}
+h3{color:#176b55;margin-top:0}
+input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccd5d9;border-radius:5px;font-size:15px}
 label{font-weight:bold;font-size:14px}
-.action{background:#176b57;color:white;border:0;padding:12px 18px;border-radius:6px;margin:4px;cursor:pointer}
-.secondary{background:#546e7a}
-.danger{background:#b83232}
-.patient{border:1px solid #ddd;padding:12px;margin:9px 0;border-radius:7px}
-.small{font-size:13px;color:#667}
-footer{text-align:center;padding:20px;color:#666}
-.tab{display:none}
-.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+td,th{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#e7f2ed}
+.small{font-size:12px;color:#68777c}
+.danger{background:#b33}
 @media print{
- nav,.no-print,footer{display:none!important}
- body{background:white}
- .tab{display:none!important}
- #prescription{display:block!important}
- #prescription .card{box-shadow:none;border:0}
+body{background:white}
+header,nav,button,.no-print{display:none!important}
+main{margin:0;padding:0}
+section{display:none!important}
+#printarea{display:block!important}
 }
 </style>
 </head>
 <body>
-
 <header>
-<h1>BHAVYANSH HOMEOPATHY</h1>
-<p>Homeopathic Clinic Management Software</p>
-<p>Dr. Sunil Kumar Meena</p>
+<h2>BHAVYANSH HOMEOPATHY</h2>
+<div>Clinic Management Software</div>
+<div>Dr. Sunil Kumar Meena | Reg. No. 6728</div>
+<div>Udaipurwati</div>
 </header>
 
-<nav class="no-print">
-<button onclick="showTab('home')">Home</button>
-<button onclick="showTab('register')">Registration</button>
-<button onclick="showTab('records')">Patients</button>
-<button onclick="showTab('prescription')">Prescription</button>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('patient')">Patient Registration</button>
+<button onclick="show('records')">Patient Records</button>
+<button onclick="show('medicine')">Medicine Master</button>
+<button onclick="show('stock')">Medicine Stock</button>
+<button onclick="show('prescription')">Prescription</button>
+<button onclick="show('backup')">Backup</button>
 </nav>
 
 <main>
-
-<section id="home" class="tab active">
-<div class="card">
-<h2>Welcome to Bhavyansh Homeopathy</h2>
-<p>Clinic Management System</p>
-<p>Patient Registration | Case History | Patient Records | Prescription</p>
-<button class="action" onclick="showTab('register')">+ New Patient</button>
-<button class="action secondary" onclick="showTab('records')">View Patients</button>
-</div>
-<div class="card">
-<h2>Dashboard</h2>
-<p>Total Registered Patients: <strong id="total">0</strong></p>
-</div>
+<section id="home" class="active">
+<h3>Welcome to BHAVYANSH HOMEOPATHY</h3>
+<p>Clinic Management System / क्लिनिक प्रबंधन सॉफ्टवेयर</p>
+<p>Register patients, maintain case histories, manage medicines and prepare prescriptions.</p>
+<p id="counts"></p>
 </section>
 
-<section id="register" class="tab">
-<div class="card">
-<h2>Patient Registration / मरीज पंजीकरण</h2>
+<section id="patient">
+<h3>Patient Registration / मरीज पंजीकरण</h3>
 <form id="patientForm">
-<label>Patient Name / मरीज का नाम</label>
-<input id="name" required>
-
-<label>Age / उम्र</label>
-<input id="age" type="number" min="0">
-
-<label>Gender / लिंग</label>
-<select id="gender">
-<option>Male</option>
-<option>Female</option>
-<option>Other</option>
-</select>
-
-<label>Mobile Number / मोबाइल नंबर</label>
-<input id="mobile" type="tel">
-
-<label>Address / पता</label>
-<textarea id="address"></textarea>
-
+<div class="grid">
+<div><label>Patient Name / मरीज का नाम *</label><input id="pname" required></div>
+<div><label>Age / उम्र</label><input id="page" type="number" min="0"></div>
+<div><label>Gender / लिंग</label><select id="pgender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Mobile / मोबाइल</label><input id="pmobile" type="tel"></div>
+<div><label>Address / पता</label><input id="paddress"></div>
+<div><label>Registration Date / तारीख</label><input id="pdate" type="date"></div>
+</div>
 <label>Main Complaint / मुख्य शिकायत</label>
-<textarea id="complaint" required></textarea>
-
-<label>Case History / केस हिस्ट्री</label>
-<textarea id="history"></textarea>
-
-<label>Duration / बीमारी की अवधि</label>
-<input id="duration">
-
-<label>Previous Treatment / पूर्व उपचार</label>
-<textarea id="previous"></textarea>
-
-<button class="action" type="submit">Save Patient</button>
+<textarea id="pcomplaint" rows="3"></textarea>
+<label>Case History / रोगी का इतिहास</label>
+<textarea id="phistory" rows="5" placeholder="Onset, duration, location, sensation, modalities, mental symptoms, sleep, appetite, thirst, past history..."></textarea>
+<button type="submit">Save Patient / मरीज सेव करें</button>
 </form>
-</div>
 </section>
 
-<section id="records" class="tab">
-<div class="card">
-<h2>Patient Records / मरीज रिकॉर्ड</h2>
-<input id="search" placeholder="Search by name or mobile..." oninput="renderPatients()">
+<section id="records">
+<h3>Patient Records / मरीज रिकॉर्ड</h3>
+<input id="searchPatient" placeholder="Search by name or mobile..." oninput="renderPatients()">
 <div id="patientList"></div>
-</div>
 </section>
 
-<section id="prescription" class="tab">
-<div class="card no-print">
-<h2>Prescription Generator</h2>
-<label>Select Patient</label>
-<select id="presPatient" onchange="loadPatient()">
-<option value="">Select patient</option>
-</select>
-
-<label>Diagnosis / Diagnosis</label>
-<textarea id="diagnosis"></textarea>
-
-<label>Medicine Name / दवा का नाम</label>
-<input id="medicine" placeholder="Medicine name">
-
-<label>Potency</label>
-<input id="potency" placeholder="e.g. 30C">
-
-<label>Dose / खुराक</label>
-<input id="dose" placeholder="As prescribed">
-
-<label>Frequency / कितनी बार</label>
-<input id="frequency" placeholder="As prescribed">
-
-<label>Duration / अवधि</label>
-<input id="medDuration">
-
-<label>Advice / सलाह</label>
-<textarea id="advice"></textarea>
-
-<button class="action" onclick="makePrescription()">Generate Prescription</button>
+<section id="medicine">
+<h3>Medicine Master / दवा सूची</h3>
+<form id="medicineForm">
+<label>Medicine Name / दवा का नाम *</label>
+<input id="mname" required>
+<div class="grid">
+<div><label>Potency / शक्ति</label><input id="mpotency" placeholder="30C, 200C, 1M"></div>
+<div><label>Form / प्रकार</label><select id="mform"><option>Dilution</option><option>Globules</option><option>Tablets</option><option>Mother Tincture</option><option>Other</option></select></div>
+<div><label>Company / कंपनी</label><input id="mcompany"></div>
+<div><label>Opening Stock / शुरुआती स्टॉक</label><input id="mstock" type="number" min="0" value="0"></div>
+<div><label>Expiry Date / समाप्ति तारीख</label><input id="mexpiry" type="date"></div>
 </div>
-
-<div id="printArea" style="display:none">
-<div class="card">
-<div style="text-align:center;border-bottom:2px solid #176b57;padding-bottom:12px">
-<h1>BHAVYANSH HOMEOPATHY</h1>
-<h3>Dr. Sunil Kumar Meena</h3>
-<p>Homeopathic Clinic</p>
-</div>
-<h2 style="text-align:center">PRESCRIPTION</h2>
-<p>Date: <span id="pDate"></span></p>
-<p>Patient Name: <span id="pName"></span></p>
-<p>Age: <span id="pAge"></span> &nbsp; Gender: <span id="pGender"></span></p>
-<p>Mobile: <span id="pMobile"></span></p>
-<hr>
-<h3>Diagnosis / शिकायत</h3>
-<p id="pDiagnosis"></p>
-<h3>Medicine / दवा</h3>
-<p id="pMedicine"></p>
-<p>Potency: <span id="pPotency"></span></p>
-<p>Dose: <span id="pDose"></span></p>
-<p>Frequency: <span id="pFrequency"></span></p>
-<p>Duration: <span id="pDuration"></span></p>
-<h3>Advice</h3>
-<p id="pAdvice"></p>
-<br><br>
-<p style="text-align:right">Doctor's Signature</p>
-<hr>
-<p style="text-align:center">Thank you for visiting Bhavyansh Homeopathy</p>
-</div>
-<button class="action no-print" onclick="window.print()">Print / Save PDF</button>
-</div>
+<button type="submit">Save Medicine / दवा सेव करें</button>
+</form>
+<div id="medicineList"></div>
 </section>
 
+<section id="stock">
+<h3>Medicine Stock / दवा स्टॉक</h3>
+<label>Select Medicine / दवा चुनें</label>
+<select id="stockMedicine"></select>
+<div class="grid">
+<div><label>Transaction / लेन-देन</label><select id="stockType"><option value="in">Stock Received / जमा</option><option value="out">Stock Issued / जारी</option></select></div>
+<div><label>Quantity / मात्रा</label><input id="stockQty" type="number" min="1" value="1"></div>
+</div>
+<button onclick="moveStock()">Save Stock Entry / स्टॉक सेव करें</button>
+<div id="stockList"></div>
+</section>
+
+<section id="prescription">
+<h3>Prescription / दवा पर्ची</h3>
+<div class="no-print">
+<label>Select Patient / मरीज चुनें</label>
+<select id="rxPatient"></select>
+<label>Diagnosis / निदान</label>
+<input id="rxDiagnosis">
+<label>Select Medicine / दवा चुनें</label>
+<select id="rxMedicine"></select>
+<div class="grid">
+<div><label>Potency</label><input id="rxPotency" placeholder="30C"></div>
+<div><label>Dose / खुराक</label><input id="rxDose" placeholder="As prescribed"></div>
+<div><label>Frequency / कितनी बार</label><input id="rxFrequency" placeholder="As prescribed"></div>
+<div><label>Duration / अवधि</label><input id="rxDuration" placeholder="As advised"></div>
+</div>
+<label>Instructions / निर्देश</label>
+<textarea id="rxInstructions"></textarea>
+<button onclick="addRxMedicine()">Add Medicine</button>
+<button onclick="saveRx()">Save Prescription</button>
+<button onclick="printRx()">Print / Save PDF</button>
+</div>
+<div id="rxItems"></div>
+<div id="printarea"></div>
+</section>
+
+<section id="backup">
+<h3>Data Backup / डेटा बैकअप</h3>
+<p>Save a backup of your clinic records on your device.</p>
+<button onclick="backupData()">Download Backup</button>
+<label>Restore Backup / बैकअप वापस लाएं</label>
+<input type="file" id="restoreFile" accept=".json">
+<button onclick="restoreData()">Restore Data</button>
+<p class="small">Keep your backup file safe and private. Do not share patient information publicly.</p>
+<button class="danger" onclick="clearData()">Delete All Local Data</button>
+</section>
 </main>
 
-<footer>
-BHAVYANSH HOMEOPATHY | Clinic Management Software
-</footer>
-
 <script>
-let patients=JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
+const keys=['patients','medicines','prescriptions','transactions'];
+let patients=load('patients'), medicines=load('medicines'),
+prescriptions=load('prescriptions'),transactions=load('transactions');
+let rxItems=[];
 
-function saveData(){
- localStorage.setItem("bhavyanshPatients",JSON.stringify(patients));
+function load(k){
+try{return JSON.parse(localStorage.getItem('bh_'+k)||'[]')}catch(e){return []}
 }
-
-function showTab(id){
- document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="records")renderPatients();
- if(id==="prescription")updatePatientOptions();
+function save(){
+localStorage.setItem('bh_patients',JSON.stringify(patients));
+localStorage.setItem('bh_medicines',JSON.stringify(medicines));
+localStorage.setItem('bh_prescriptions',JSON.stringify(prescriptions));
+localStorage.setItem('bh_transactions',JSON.stringify(transactions));
+update();
 }
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+render();
+}
+function update(){
+document.getElementById('counts').textContent=
+'Patients: '+patients.length+' | Medicines: '+medicines.length+' | Prescriptions: '+prescriptions.length;
+}
+document.getElementById('pdate').value=new Date().toISOString().slice(0,10);
 
-document.getElementById("patientForm").addEventListener("submit",function(e){
- e.preventDefault();
- const patient={
- id:Date.now(),
- name:name.value.trim(),
- age:age.value,
- gender:gender.value,
- mobile:mobile.value,
- address:address.value,
- complaint:complaint.value,
- history:history.value,
- duration:duration.value,
- previous:previous.value,
- date:new Date().toLocaleDateString()
- };
- patients.push(patient);
- saveData();
- this.reset();
- alert("Patient saved successfully!");
- updateDashboard();
- showTab("records");
+document.getElementById('patientForm').onsubmit=e=>{
+e.preventDefault();
+patients.push({
+id:id(),name:pname.value,age:page.value,gender:pgender.value,
+mobile:pmobile.value,address:paddress.value,date:pdate.value,
+complaint:pcomplaint.value,history:phistory.value
 });
+save();e.target.reset();
+pdate.value=new Date().toISOString().slice(0,10);
+alert('Patient saved successfully!');
+};
 
-function updateDashboard(){
- document.getElementById("total").textContent=patients.length;
-}
+document.getElementById('medicineForm').onsubmit=e=>{
+e.preventDefault();
+medicines.push({
+id:id(),name:mname.value,potency:mpotency.value,form:mform.value,
+company:mcompany.value,stock:Number(mstock.value)||0,expiry:mexpiry.value
+});
+save();e.target.reset();alert('Medicine saved!');
+};
 
 function renderPatients(){
- let q=document.getElementById("search").value.toLowerCase();
- let list=document.getElementById("patientList");
- list.innerHTML="";
- let filtered=patients.filter(p=>
- p.name.toLowerCase().includes(q)||(p.mobile||"").includes(q)
- );
- filtered.forEach(p=>{
- let div=document.createElement("div");
- div.className="patient";
- let title=document.createElement("strong");
- title.textContent=p.name;
- let details=document.createElement("p");
- details.textContent="Age: "+p.age+" | Mobile: "+p.mobile+" | Complaint: "+p.complaint;
- let btn=document.createElement("button");
- btn.className="action";
- btn.textContent="Create Prescription";
- btn.onclick=()=>{showTab("prescription");document.getElementById("presPatient").value=p.id;loadPatient()};
- let del=document.createElement("button");
- del.className="action danger";
- del.textContent="Delete";
- del.onclick=()=>deletePatient(p.id);
- div.append(title,details,btn,del);
- list.appendChild(div);
- });
- if(!filtered.length)list.textContent="No patients found.";
+let q=(document.getElementById('searchPatient').value||'').toLowerCase();
+let data=patients.filter(p=>(p.name+' '+p.mobile).toLowerCase().includes(q));
+patientList.innerHTML='<table><tr><th>Name</th><th>Mobile</th><th>Age</th><th>Date</th><th>History</th></tr>'+
+data.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.mobile)}</td><td>${esc(p.age)}</td><td>${esc(p.date)}</td><td>${esc(p.history)}</td></tr>`).join('')+'</table>';
 }
-
-function deletePatient(id){
- if(confirm("Delete this patient record?")){
- patients=patients.filter(p=>p.id!==id);
- saveData();
- renderPatients();
- updateDashboard();
- }
+function renderMedicines(){
+medicineList.innerHTML='<table><tr><th>Medicine</th><th>Potency</th><th>Form</th><th>Stock</th><th>Expiry</th></tr>'+
+medicines.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.potency)}</td><td>${esc(m.form)}</td><td>${m.stock}</td><td>${esc(m.expiry)}</td></tr>`).join('')+'</table>';
 }
-
-function updatePatientOptions(){
- let select=document.getElementById("presPatient");
- select.innerHTML='<option value="">Select patient</option>';
- patients.forEach(p=>{
- let option=document.createElement("option");
- option.value=p.id;
- option.textContent=p.name+" - "+p.mobile;
- select.appendChild(option);
- });
+function options(){
+let ms=medicines.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(m.potency)})</option>`).join('');
+stockMedicine.innerHTML=ms;rxMedicine.innerHTML=ms;
+rxPatient.innerHTML=patients.map(p=>`<option value="${p.id}">${esc(p.name)} - ${esc(p.mobile)}</option>`).join('');
 }
-
-function loadPatient(){
- let p=patients.find(x=>x.id==document.getElementById("presPatient").value);
- if(!p)return;
- document.getElementById("diagnosis").value=p.complaint;
+function renderStock(){
+stockList.innerHTML='<table><tr><th>Medicine</th><th>Stock</th><th>Expiry</th><th>Status</th></tr>'+
+medicines.map(m=>`<tr><td>${esc(m.name)}</td><td>${m.stock}</td><td>${esc(m.expiry)}</td><td>${m.stock<=5?'Low Stock':'Available'}</td></tr>`).join('')+'</table>';
 }
-
-function makePrescription(){
- let p=patients.find(x=>x.id==document.getElementById("presPatient").value);
- if(!p){alert("Please select a patient");return;}
- const fields={
- pDate:new Date().toLocaleDateString(),
- pName:p.name,
- pAge:p.age,
- pGender:p.gender,
- pMobile:p.mobile,
- pDiagnosis:document.getElementById("diagnosis").value,
- pMedicine:document.getElementById("medicine").value,
- pPotency:document.getElementById("potency").value,
- pDose:document.getElementById("dose").value,
- pFrequency:document.getElementById("frequency").value,
- pDuration:document.getElementById("medDuration").value,
- pAdvice:document.getElementById("advice").value
- };
- Object.entries(fields).forEach(([id,value])=>{
- document.getElementById(id).textContent=value||"-";
- });
- document.getElementById("printArea").style.display="block";
+function moveStock(){
+let m=medicines.find(x=>x.id===stockMedicine.value),q=Number(stockQty.value);
+if(!m||!Number.isInteger(q)||q<=0)return alert('Select medicine and valid quantity.');
+if(stockType.value==='out'&&m.stock<q)return alert('Insufficient stock.');
+m.stock+=stockType.value==='in'?q:-q;
+transactions.push({date:new Date().toISOString(),medicine:m.name,type:stockType.value,quantity:q});
+save();renderStock();alert('Stock updated.');
 }
-updateDashboard();
+function addRxMedicine(){
+let m=medicines.find(x=>x.id===rxMedicine.value);
+if(!m)return alert('Please add a medicine first.');
+rxItems.push({name:m.name,potency:rxPotency.value||m.potency,dose:rxDose.value,frequency:rxFrequency.value,duration:rxDuration.value});
+document.getElementById('rxItems').innerHTML='<h4>Added medicines</h4>'+rxItems.map(x=>`<p>${esc(x.name)} ${esc(x.potency)} - ${esc(x.dose)} - ${esc(x.frequency)} - ${esc(x.duration)}</p>`).join('');
+}
+function saveRx(){
+let p=patients.find(x=>x.id===rxPatient.value);
+if(!p||!rxItems.length)return alert('Select patient and add medicine.');
+prescriptions.push({id:id(),patient:p.name,date:new Date().toLocaleDateString(),diagnosis:rxDiagnosis.value,items:[...rxItems],instructions:rxInstructions.value});
+save();alert('Prescription saved.');
+}
+function printRx(){
+let p=patients.find(x=>x.id===rxPatient.value);
+if(!p||!rxItems.length)return alert('Select patient and add medicine.');
+printarea.innerHTML=`<h2>BHAVYANSH HOMEOPATHY</h2>
+<p>Dr. Sunil Kumar Meena | Reg. No. 6728 | Udaipurwati</p><hr>
+<h3>Prescription / दवा पर्ची</h3>
+<p>Patient: ${esc(p.name)} | Age: ${esc(p.age)} | Gender: ${esc(p.gender)}</p>
+<p>Date: ${new Date().toLocaleDateString()}</p>
+<p>Diagnosis: ${esc(rxDiagnosis.value)}</p>
+<table><tr><th>Medicine</th><th>Potency</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr>
+${rxItems.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.potency)}</td><td>${esc(x.dose)}</td><td>${esc(x.frequency)}</td><td>${esc(x.duration)}</td></tr>`).join('')}</table>
+<p>Instructions: ${esc(rxInstructions.value)}</p><br><br><p>Doctor's Signature</p>`;
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById('prescription').classList.add('active');
+window.print();
+}
+function backupData(){
+let data={patients,medicines,prescriptions,transactions};
+let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.href=url;a.download='Bhavyansh-Clinic-Backup.json';a.click();URL.revokeObjectURL(url);
+}
+function restoreData(){
+let f=restoreFile.files[0];if(!f)return alert('Select backup file.');
+let r=new FileReader();r.onload=()=>{
+try{
+let d=JSON.parse(r.result);
+if(!keys.every(k=>Array.isArray(d[k])))throw Error();
+patients=d.patients;medicines=d.medicines;prescriptions=d.prescriptions;transactions=d.transactions;
+save();render();alert('Backup restored.');
+}catch(e){alert('Invalid backup file.');}
+};r.readAsText(f);
+}
+function clearData(){
+if(!confirm('Delete ALL clinic data from this browser? Download a backup first.'))return;
+patients=[];medicines=[];prescriptions=[];transactions=[];save();render();
+}
+function render(){
+update();renderPatients();renderMedicines();renderStock();options();
+}
+render();
 </script>
 </body>
 </html>
