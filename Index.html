@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BHAVYANSH HOMEOPATHY</title>
+<style>
+body{font-family:Arial;background:#f1f5f2;margin:0;padding:15px}
+header{background:#176b50;color:white;padding:20px;text-align:center;border-radius:12px}
+.card{background:white;padding:16px;margin:14px 0;border-radius:12px}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
+button{background:#176b50;color:white;border:0;border-radius:7px;font-size:16px}
+h2{color:#176b50}
+</style>
+</head>
+<body>
+<header>
+<h1>BHAVYANSH HOMEOPATHY</h1>
+<p>Dr. Sunil Kumar Meena</p>
+<p>Homeopathic Clinic Management Software</p>
+</header>
+
+<div class="card">
+<h2>Patient Registration</h2>
+<input id="name" placeholder="Patient Name">
+<input id="age" type="number" placeholder="Age">
+<input id="phone" placeholder="Mobile Number">
+<textarea id="complaint" placeholder="Main Complaint"></textarea>
+<button onclick="savePatient()">Save Patient</button>
+</div>
+
+<div class="card">
+<h2>Patient Records</h2>
+<input id="search" placeholder="Search Patient" oninput="showPatients()">
+<div id="records"></div>
+</div>
+
+<script>
+function getPatients(){
+return JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
+}
+function savePatient(){
+let name=document.getElementById("name").value.trim();
+if(!name){alert("Enter patient name");return;}
+let patients=getPatients();
+patients.push({
+name:name,
+age:document.getElementById("age").value,
+phone:document.getElementById("phone").value,
+complaint:document.getElementById("complaint").value,
+date:new Date().toLocaleDateString()
+});
+localStorage.setItem("bhavyanshPatients",JSON.stringify(patients));
+alert("Patient saved");
+document.getElementById("name").value="";
+document.getElementById("age").value="";
+document.getElementById("phone").value="";
+document.getElementById("complaint").value="";
+showPatients();
+}
+function showPatients(){
+let q=document.getElementById("search").value.toLowerCase();
+let patients=getPatients().filter(p=>p.name.toLowerCase().includes(q));
+document.getElementById("records").innerHTML=patients.map(p=>
+"<div><b>"+p.name+"</b><br>Age: "+p.age+
+"<br>Phone: "+p.phone+"<br>Complaint: "+p.complaint+
+"<br>Date: "+p.date+"</div><hr>"
+).join("");
+}
+showPatients();
+</script>
+</body>
+</html>
