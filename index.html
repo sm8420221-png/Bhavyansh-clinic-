@@ -4,180 +4,340 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bhavyansh Homeopathy Clinic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHAVYANSH HOMEOPATHY</title>
 <style>
-body{font-family:Arial;margin:0;background:#f1f5f3;color:#24352e}
-header{background:#176b52;color:white;text-align:center;padding:20px}
-nav{display:flex;flex-wrap:wrap;background:#dcece5}
-nav button,button{padding:12px;border:0;border-radius:5px;margin:3px;cursor:pointer}
-nav button{background:#dcece5;flex:1}
-section{display:none;padding:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f4;color:#20332e}
+header{background:#145c49;color:white;padding:20px;text-align:center}
+header h2{margin:5px}
+nav{display:flex;flex-wrap:wrap;background:#dcece5;padding:7px;gap:5px}
+button{background:#176b53;color:white;border:0;border-radius:6px;padding:11px;margin:3px;cursor:pointer}
+nav button{background:#145c49}
+main{padding:12px;max-width:950px;margin:auto}
+section{display:none;background:white;padding:15px;border-radius:10px;margin:12px 0;box-shadow:0 1px 5px #bbb}
 section.active{display:block}
-.card{background:white;padding:15px;margin:10px 0;border-radius:9px}
-input,textarea,select{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border:1px solid #bbb;border-radius:5px}
-.action{background:#176b52;color:white}
-.item{background:#edf4f0;padding:12px;margin:7px 0;border-radius:5px}
-h2{color:#176b52}
-@media print{header,nav,.no-print{display:none}section{display:block!important}}
+input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:6px}
+label{font-weight:bold}
+.card{padding:10px;background:#edf5f0;margin:8px 0;border-radius:7px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:7px;text-align:left}
+.small{font-size:12px;color:#555}
+@media print{header,nav,.no-print,button{display:none!important}section{display:block;box-shadow:none}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>BHAVYANSH</h1>
-<h2 style="color:white">HOMOEOPATHY CLINIC</h2>
-Dr. Sunil Kumar Meena
+<h2>BHAVYANSH HOMEOPATHY</h2>
+<p>Patient Management | Case Taking | Repertory | Materia Medica</p>
+<small>Dr. Sunil Kumar Meena | Reg. No. 6728</small>
 </header>
 
 <nav>
-<button onclick="tab('patients')">Patients</button>
-<button onclick="tab('case')">Case Taking</button>
-<button onclick="tab('repertory')">Repertory</button>
-<button onclick="tab('materia')">Materia Medica</button>
-<button onclick="tab('rx')">Prescription</button>
+<button onclick="show('home')">Home</button>
+<button onclick="show('patient')">Patients</button>
+<button onclick="show('case')">Case Taking</button>
+<button onclick="show('analysis')">Analysis</button>
+<button onclick="show('repertory')">Repertory</button>
+<button onclick="show('materia')">Materia Medica</button>
+<button onclick="show('prescription')">Prescription</button>
+<button onclick="show('backup')">Backup</button>
 </nav>
 
-<section id="patients" class="active">
-<div class="card">
-<h2>Patient Registration</h2>
-<input id="pn" placeholder="Patient name">
-<input id="pa" placeholder="Age">
-<input id="pp" placeholder="Mobile number">
-<select id="pg"><option>Male</option><option>Female</option><option>Other</option></select>
-<textarea id="pad" placeholder="Address"></textarea>
-<button class="action" onclick="saveP()">Save Patient</button>
-</div>
-<div class="card">
-<h2>Patient List</h2>
-<div id="plist"></div>
-</div>
+<main>
+
+<section id="home" class="active">
+<h3>Welcome to Bhavyansh Homeopathy</h3>
+<div class="card">Patient records: <b id="total">0</b></div>
+<p>Manage clinical notes, symptoms, repertory work and prescriptions.</p>
+<p class="small">This is a local browser-based starter version.</p>
+</section>
+
+<section id="patient">
+<h3>Patient Registration</h3>
+<label>Patient ID</label>
+<input id="pid" placeholder="Patient ID">
+<label>Patient Name</label>
+<input id="pname" placeholder="Full name">
+<label>Age</label>
+<input id="age" type="number">
+<label>Gender</label>
+<select id="gender"><option>Male</option><option>Female</option><option>Other</option></select>
+<label>Mobile</label>
+<input id="mobile" type="tel">
+<label>Address</label>
+<textarea id="address"></textarea>
+<button onclick="savePatient()">Save Patient</button>
+<h3>Patient List</h3>
+<div id="patientList"></div>
 </section>
 
 <section id="case">
-<div class="card">
-<h2>Case Taking</h2>
-<input id="cn" placeholder="Patient name">
-<textarea id="cc" placeholder="Chief complaints"></textarea>
-<textarea id="co" placeholder="Onset and duration"></textarea>
-<textarea id="cl" placeholder="Location and sensation"></textarea>
-<textarea id="cm" placeholder="Modalities: better / worse"></textarea>
-<textarea id="ccn" placeholder="Concomitant symptoms"></textarea>
-<textarea id="mind" placeholder="Mind and emotions"></textarea>
-<textarea id="cp" placeholder="Physical generals: thirst, appetite, sleep"></textarea>
-<textarea id="ch" placeholder="Past and family history"></textarea>
-<button class="action" onclick="saveC()">Save Case</button>
-<h3>Saved Cases</h3>
-<div id="clist"></div>
-</div>
+<h3>Clinical Case Taking</h3>
+<label>Patient ID</label>
+<input id="caseid">
+<label>Main Complaint</label>
+<textarea id="complaint"></textarea>
+<label>Onset and Duration</label>
+<textarea id="onset"></textarea>
+<label>Location and Sensation</label>
+<textarea id="sensation"></textarea>
+<label>Modalities - Better / Worse</label>
+<textarea id="modalities"></textarea>
+<label>Concomitant Symptoms</label>
+<textarea id="concomitant"></textarea>
+<label>Past History</label>
+<textarea id="past"></textarea>
+<label>Family History</label>
+<textarea id="family"></textarea>
+<label>Mental and Emotional Symptoms</label>
+<textarea id="mental"></textarea>
+<label>Physical Generals: Appetite, Thirst, Sleep, Temperature</label>
+<textarea id="generals"></textarea>
+<label>Clinical Examination and Investigations</label>
+<textarea id="examination"></textarea>
+<button onclick="saveCase()">Save Case</button>
+</section>
+
+<section id="analysis">
+<h3>Symptom Analysis and Grading</h3>
+<p>Enter symptoms and assign a clinical importance grade.</p>
+<label>Symptom</label>
+<input id="symptom" placeholder="Example: Fear of being alone">
+<label>Grade</label>
+<select id="grade">
+<option value="1">1 - Common / Low importance</option>
+<option value="2">2 - Moderate importance</option>
+<option value="3">3 - Strong characteristic</option>
+<option value="4">4 - Very characteristic</option>
+</select>
+<button onclick="addSymptom()">Add Symptom</button>
+<div id="symptomList"></div>
+<button onclick="clearSymptoms()">Clear Analysis</button>
 </section>
 
 <section id="repertory">
-<div class="card">
-<h2>Symptom Analysis & Repertory</h2>
-<input id="sym" placeholder="Enter symptom / rubric">
-<input id="rem" placeholder="Remedy name">
-<select id="gr">
-<option value="1">Grade 1</option>
-<option value="2">Grade 2</option>
-<option value="3">Grade 3</option>
+<h3>Repertorisation Workspace</h3>
+<p>Record rubrics from your authorised repertory books.</p>
+<label>Rubric</label>
+<input id="rubric" placeholder="Example: Mind - Fear - alone, of being">
+<label>Source</label>
+<select id="source">
+<option>Kent</option>
+<option>Boger</option>
+<option>Boenninghausen</option>
+<option>Other repertory</option>
 </select>
-<button class="action" onclick="addR()">Add Rubric</button>
-<div id="rlist"></div>
-<button class="action" onclick="score()">Calculate Remedy Scores</button>
-<div id="scores"></div>
-</div>
+<label>Remedies and grades (comma separated)</label>
+<input id="remedies" placeholder="Example: Acon 3, Ars 2, Phos 1">
+<button onclick="addRubric()">Add Rubric</button>
+<div id="rubricList"></div>
+<p class="small">This is a manual repertorisation workspace, not a complete digitised Kent or Boger repertory. Verify rubrics and grades against the original editions.</p>
 </section>
 
 <section id="materia">
-<div class="card">
-<h2>Materia Medica</h2>
-<input id="mn" placeholder="Medicine name">
-<textarea id="mk" placeholder="Keynotes"></textarea>
-<textarea id="mm" placeholder="Mind symptoms"></textarea>
-<textarea id="mp" placeholder="Physical symptoms"></textarea>
-<textarea id="md" placeholder="Differential diagnosis / comparison"></textarea>
-<button class="action" onclick="saveM()">Save Medicine</button>
-<input id="ms" placeholder="Search medicine" oninput="showM()">
-<div id="mlist"></div>
-</div>
+<h3>Materia Medica Library</h3>
+<input id="medsearch" placeholder="Search remedy..." oninput="searchMed()">
+<div id="medresults"></div>
+<h4>Reference authors</h4>
+<div class="card">William Boericke - Materia Medica</div>
+<div class="card">James Tyler Kent - Lectures on Homoeopathic Materia Medica</div>
+<div class="card">C.M. Boger - Synoptic Key</div>
+<div class="card">H.C. Allen - Keynotes</div>
+<div class="card">J.H. Clarke - Dictionary of Practical Materia Medica</div>
+<div class="card">B.K. Sarkar - Organon and related study</div>
+<p class="small">Reference titles are provided; full copyrighted book text is not included.</p>
 </section>
 
-<section id="rx">
-<div class="card">
-<h2>Prescription</h2>
-<h3>BHAVYANSH HOMOEOPATHY CLINIC</h3>
-Dr. Sunil Kumar Meena
-<input id="rn" placeholder="Patient name">
-<input id="rd" type="date">
-<textarea id="diagnosis" placeholder="Clinical assessment"></textarea>
-<textarea id="rm" placeholder="Medicine, potency, dose and quantity"></textarea>
-<textarea id="ri" placeholder="Advice and follow-up"></textarea>
-<button class="action no-print" onclick="window.print()">Print / Save PDF</button>
-</div>
+<section id="prescription">
+<h3>Prescription</h3>
+<label>Patient Name</label>
+<input id="rxname">
+<label>Date</label>
+<input id="rxdate" type="date">
+<label>Clinical Assessment</label>
+<textarea id="assessment"></textarea>
+<label>Medicine</label>
+<input id="medicine">
+<label>Potency</label>
+<input id="potency">
+<label>Directions</label>
+<textarea id="directions"></textarea>
+<label>Follow-up</label>
+<textarea id="followup"></textarea>
+<button onclick="window.print()">Print / Save PDF</button>
 </section>
+
+<section id="backup">
+<h3>Data Backup</h3>
+<p>Download your patient and case records for safekeeping.</p>
+<button onclick="backup()">Download Backup</button>
+<label>Restore Backup JSON</label>
+<input type="file" id="restorefile" accept=".json">
+<button onclick="restore()">Restore Data</button>
+<p class="small">Keep backups private. Browser storage can be lost if site data is cleared or the device is changed. This version has no login or cloud encryption.</p>
+</section>
+
+</main>
 
 <script>
-function get(k){return JSON.parse(localStorage.getItem(k)||"[]")}
-function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function tab(id){
-document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+let patients=JSON.parse(localStorage.getItem("bh_patients")||"[]");
+let cases=JSON.parse(localStorage.getItem("bh_cases")||"[]");
+let symptoms=[];
+let rubrics=[];
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
+if(id==="patient")renderPatients();
+if(id==="home")updateTotal();
 }
-function saveP(){
-if(!pn.value.trim())return alert("Enter patient name");
-let a=get("patients");
-a.push({id:Date.now(),name:pn.value,age:pa.value,phone:pp.value,gender:pg.value,address:pad.value});
-put("patients",a);
-pn.value=pa.value=pp.value=pad.value="";
-showP();alert("Patient saved");
+
+function updateTotal(){
+document.getElementById("total").textContent=patients.length;
 }
-function showP(){
-plist.innerHTML=get("patients").map(p=>`<div class="item"><b>${esc(p.name)}</b><br>Age: ${esc(p.age)} | ${esc(p.phone)}
-<button class="action" onclick="useP(${p.id})">Select</button></div>`).join("");
+
+function savePatient(){
+let p={
+id:pid.value.trim(),
+name:pname.value.trim(),
+age:age.value,
+gender:gender.value,
+mobile:mobile.value,
+address:address.value
+};
+if(!p.name){alert("Enter patient name");return;}
+patients.push(p);
+localStorage.setItem("bh_patients",JSON.stringify(patients));
+["pid","pname","age","mobile","address"].forEach(x=>document.getElementById(x).value="");
+renderPatients();updateTotal();
+alert("Patient saved");
 }
-function useP(id){
-let p=get("patients").find(x=>x.id===id);
-cn.value=p.name;rn.value=p.name;tab("case");
+
+function renderPatients(){
+patientList.innerHTML=patients.map((p,i)=>
+`<div class="card"><b>${safe(p.name)}</b><br>
+ID: ${safe(p.id)} | Age: ${safe(p.age)} | ${safe(p.gender)}
+<br>Mobile: ${safe(p.mobile)}
+<br><button onclick="loadPatient(${i})">Use for Case</button>
+<button onclick="deletePatient(${i})">Delete</button></div>`
+).join("");
 }
-function saveC(){
-if(!cn.value.trim())return alert("Enter patient name");
-let a=get("cases");
-a.push({name:cn.value,date:new Date().toLocaleDateString(),complaint:cc.value,onset:co.value,location:cl.value,modalities:cm.value,concomitant:ccn.value,mind:mind.value,physical:cp.value,history:ch.value});
-put("cases",a);showC();alert("Case saved");
+
+function loadPatient(i){
+caseid.value=patients[i].id;
+rxname.value=patients[i].name;
+show("case");
 }
-function showC(){
-clist.innerHTML=get("cases").map(c=>`<div class="item"><b>${esc(c.name)}</b> - ${esc(c.date)}<br>${esc(c.complaint)}</div>`).join("");
+
+function deletePatient(i){
+if(confirm("Delete this patient?")){
+patients.splice(i,1);
+localStorage.setItem("bh_patients",JSON.stringify(patients));
+renderPatients();updateTotal();
 }
-function addR(){
-if(!sym.value.trim()||!rem.value.trim())return alert("Enter symptom and remedy");
-let a=get("rubrics");
-a.push({sym:sym.value,rem:rem.value,grade:+gr.value});
-put("rubrics",a);sym.value="";rem.value="";showR();
 }
-function showR(){
-rlist.innerHTML=get("rubrics").map((r,i)=>`<div class="item">${esc(r.sym)} — ${esc(r.rem)} | Grade ${r.grade}<button onclick="delR(${i})">Remove</button></div>`).join("");
+
+function saveCase(){
+let c={
+id:caseid.value,complaint:complaint.value,onset:onset.value,
+sensation:sensation.value,modalities:modalities.value,
+concomitant:concomitant.value,past:past.value,
+family:family.value,mental:mental.value,
+generals:generals.value,examination:examination.value,
+date:new Date().toLocaleDateString()
+};
+cases.push(c);
+localStorage.setItem("bh_cases",JSON.stringify(cases));
+alert("Case saved");
 }
-function delR(i){
-let a=get("rubrics");a.splice(i,1);put("rubrics",a);showR();
+
+function addSymptom(){
+if(!symptom.value.trim())return;
+symptoms.push({name:symptom.value,grade:grade.value});
+renderSymptoms();symptom.value="";
 }
-function score(){
-let a={};
-get("rubrics").forEach(r=>a[r.rem]=(a[r.rem]||0)+r.grade);
-scores.innerHTML="<h3>Remedy Scores</h3>"+Object.entries(a).sort((x,y)=>y[1]-x[1]).map(x=>`<div class="item">${esc(x[0])}: ${x[1]}</div>`).join("");
+
+function renderSymptoms(){
+symptomList.innerHTML=symptoms.map((s,i)=>
+`<div class="card">${safe(s.name)} | Grade ${s.grade}
+<button onclick="symptoms.splice(${i},1);renderSymptoms()">Remove</button></div>`
+).join("");
 }
-function saveM(){
-if(!mn.value.trim())return alert("Enter medicine name");
-let a=get("medicines");
-a.push({name:mn.value,key:mk.value,mind:mm.value,physical:mp.value,diff:md.value});
-put("medicines",a);mn.value=mk.value=mm.value=mp.value=md.value="";
-showM();alert("Medicine saved");
+
+function clearSymptoms(){symptoms=[];renderSymptoms();}
+
+function addRubric(){
+if(!rubric.value.trim())return;
+rubrics.push({name:rubric.value,source:source.value,remedies:remedies.value});
+renderRubrics();rubric.value="";remedies.value="";
 }
-function showM(){
-let q=(ms.value||"").toLowerCase();
-mlist.innerHTML=get("medicines").filter(m=>m.name.toLowerCase().includes(q)).map(m=>`<div class="item"><b>${esc(m.name)}</b><br>Keynotes: ${esc(m.key)}<br>Mind: ${esc(m.mind)}<br>Physical: ${esc(m.physical)}<br>Comparison: ${esc(m.diff)}</div>`).join("");
+
+function renderRubrics(){
+rubricList.innerHTML=rubrics.map(r=>
+`<div class="card"><b>${safe(r.name)}</b><br>
+Source: ${safe(r.source)}<br>Remedies: ${safe(r.remedies)}</div>`
+).join("");
 }
-showP();showC();showR();showM();
+
+const medicines={
+"Aconitum napellus":"Sudden onset; fear and restlessness; verify modalities and full case.",
+"Arsenicum album":"Restlessness, anxiety and burning sensations; verify individual characteristics.",
+"Belladonna":"Sudden intense symptoms; marked sensitivity; verify clinical presentation.",
+"Bryonia alba":"Worse from movement; desire for rest; verify complete symptom picture.",
+"Calcarea carbonica":"Study constitutional features and characteristic generals.",
+"Carbo vegetabilis":"Marked weakness and desire for air; verify clinical context.",
+"Ignatia amara":"Emotional sensitivity and grief-related features; verify case.",
+"Lycopodium":"Digestive and characteristic mental/physical features; verify case.",
+"Nux vomica":"Irritability and digestive complaints; verify modalities.",
+"Phosphorus":"Characteristic thirst, sensitivities and emotional features; verify case.",
+"Rhus toxicodendron":"Restlessness and stiffness with movement-related modalities; verify case.",
+"Sulphur":"Characteristic heat, skin and general features; verify case."
+};
+
+function searchMed(){
+let q=medsearch.value.toLowerCase();
+medresults.innerHTML=Object.entries(medicines)
+.filter(x=>x[0].toLowerCase().includes(q))
+.map(x=>`<div class="card"><b>${safe(x[0])}</b><br>${safe(x[1])}</div>`).join("");
+}
+
+function backup(){
+let data={patients,cases};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="Bhavyansh_Backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+function restore(){
+let f=restorefile.files[0];
+if(!f)return alert("Select backup file");
+let reader=new FileReader();
+reader.onload=()=>{
+try{
+let d=JSON.parse(reader.result);
+if(!Array.isArray(d.patients)||!Array.isArray(d.cases))throw Error();
+patients=d.patients;cases=d.cases;
+localStorage.setItem("bh_patients",JSON.stringify(patients));
+localStorage.setItem("bh_cases",JSON.stringify(cases));
+updateTotal();renderPatients();alert("Backup restored");
+}catch(e){alert("Invalid backup file");}
+};
+reader.readAsText(f);
+}
+
+function safe(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+updateTotal();
+searchMed();
 </script>
 </body>
 </html>
