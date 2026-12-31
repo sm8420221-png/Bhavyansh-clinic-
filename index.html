@@ -184,3 +184,95 @@ renderPatients();
 </script>
 </body>
 </html>
+
+<section id="materia">
+  <h2>BHAVYANSH MATERIA MEDICA</h2>
+  <input id="medSearch" placeholder="Search medicine..." oninput="searchMedicine()">
+  <div id="medResult"></div>
+</section>
+
+<script>
+const medicines = [
+{
+name:"Aconitum napellus",
+keynotes:"Sudden onset, fear and restlessness.",
+mind:"Fear, anxiety, agitation.",
+modalities:"Often worse after fright or cold dry wind.",
+notes:"Review onset, associated symptoms and clinical red flags."
+},
+{
+name:"Arsenicum album",
+keynotes:"Restlessness, anxiety and burning sensations.",
+mind:"Fear, insecurity and desire for company.",
+modalities:"Often worse at night.",
+notes:"Compare the complete symptom picture."
+},
+{
+name:"Lycopodium",
+keynotes:"Bloating, digestive complaints and lack of confidence.",
+mind:"Anticipatory anxiety.",
+modalities:"Often worse in the late afternoon.",
+notes:"Assess individual symptoms and clinical context."
+}
+];
+
+function searchMedicine(){
+ const q=document.getElementById("medSearch").value.toLowerCase();
+ const found=medicines.filter(m=>m.name.toLowerCase().includes(q));
+ document.getElementById("medResult").innerHTML=found.map(m=>`
+ <article>
+ <h3>${m.name}</h3>
+ <p><b>Keynotes:</b> ${m.keynotes}</p>
+ <p><b>Mind:</b> ${m.mind}</p>
+ <p><b>Modalities:</b> ${m.modalities}</p>
+ <p><b>Notes:</b> ${m.notes}</p>
+ </article>`).join("") || "Medicine not found";
+}
+searchMedicine();
+</script>
+
+<section id="materia">
+  <h2>BHAVYANSH MATERIA MEDICA</h2>
+  <input id="medSearch" placeholder="Search medicine..." oninput="searchMedicine()">
+  <div id="medResult"></div>
+</section>
+
+<script>
+const medicines = [
+{
+name:"Aconitum napellus",
+keynotes:"Sudden onset, fear and restlessness.",
+mind:"Fear, anxiety, agitation.",
+modalities:"Often worse after fright or cold dry wind.",
+notes:"Review onset, associated symptoms and clinical red flags."
+},
+{
+name:"Arsenicum album",
+keynotes:"Restlessness, anxiety and burning sensations.",
+mind:"Fear, insecurity and desire for company.",
+modalities:"Often worse at night.",
+notes:"Compare the complete symptom picture."
+},
+{
+name:"Lycopodium",
+keynotes:"Bloating, digestive complaints and lack of confidence.",
+mind:"Anticipatory anxiety.",
+modalities:"Often worse in the late afternoon.",
+notes:"Assess individual symptoms and clinical context."
+}
+];
+
+function searchMedicine(){
+ const q=document.getElementById("medSearch").value.toLowerCase();
+ const found=medicines.filter(m=>m.name.toLowerCase().includes(q));
+ document.getElementById("medResult").innerHTML=found.map(m=>`
+ <article>
+ <h3>${m.name}</h3>
+ <p><b>Keynotes:</b> ${m.keynotes}</p>
+ <p><b>Mind:</b> ${m.mind}</p>
+ <p><b>Modalities:</b> ${m.modalities}</p>
+ <p><b>Notes:</b> ${m.notes}</p>
+ </article>`).join("") || "Medicine not found";
+}
+searchMedicine();
+</script>
