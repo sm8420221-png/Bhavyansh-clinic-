@@ -3,276 +3,198 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BHAVYANSH HOMEOPATHY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavyansh Homeopathy</title>
 <style>
-body{font-family:Arial;margin:0;background:#f1f5f2;color:#20352b}
-header{background:#176747;color:white;padding:20px;text-align:center}
-nav{display:flex;flex-wrap:wrap;gap:5px;padding:10px;background:#dcebe2}
-button{padding:11px;border:0;border-radius:6px;background:#176747;color:white}
-main{padding:15px}
-section{display:none;background:white;padding:15px;border-radius:9px;margin:10px 0}
+body{font-family:Arial;background:#f2f6f5;margin:0;color:#18352e}
+header{background:#155b49;color:white;padding:22px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#dcebe5}
+button{background:#17664f;color:white;border:0;padding:11px;border-radius:7px;cursor:pointer}
+section{display:none;padding:16px}
 section.active{display:block}
-input,textarea,select{width:100%;padding:11px;margin:7px 0;box-sizing:border-box;border:1px solid #bbb;border-radius:5px}
-.card{background:#edf5ef;padding:12px;margin:10px 0;border-radius:7px}
-h2{color:#176747}
-small{color:#555}
+.card{background:white;padding:15px;margin:12px 0;border-radius:10px;box-shadow:0 2px 8px #ccc}
+input,textarea,select{width:100%;padding:11px;margin:7px 0;box-sizing:border-box;border:1px solid #aaa;border-radius:6px}
+h2{color:#17664f}
+.small{font-size:13px;color:#555}
 </style>
 </head>
 <body>
+
 <header>
 <h1>BHAVYANSH HOMEOPATHY</h1>
-<p>Materia Medica • Repertory • Case Management</p>
+<p>Clinical Case Taking & Materia Medica</p>
+<p>Dr. Sunil Kumar Meena</p>
 </header>
+
 <nav>
 <button onclick="show('home')">Home</button>
-<button onclick="show('patients')">Patients</button>
+<button onclick="show('patient')">Patients</button>
+<button onclick="show('case')">Case Taking</button>
 <button onclick="show('medica')">Materia Medica</button>
 <button onclick="show('repertory')">Repertory</button>
-<button onclick="show('analysis')">Case Analysis</button>
+<button onclick="show('records')">Records</button>
 </nav>
-<main>
 
 <section id="home" class="active">
-<h2>Welcome to Bhavyansh Clinic</h2>
-<p>Homeopathic study and clinic management software.</p>
-<div class="card">Patient Registration</div>
-<div class="card">Materia Medica Library</div>
-<div class="card">Symptom Analysis</div>
-<div class="card">Repertory Study</div>
+<div class="card">
+<h2>Welcome</h2>
+Welcome to Bhavyansh Homeopathy Clinical Software.
+<p>Patient registration, case analysis, medicine study and repertory practice.</p>
+</div>
+<div class="card">
+<h3>Software Modules</h3>
+<ul>
+<li>Patient registration</li>
+<li>Detailed case taking</li>
+<li>Materia Medica search</li>
+<li>Symptom grading</li>
+<li>Prescription printing</li>
+</ul>
+</div>
 </section>
 
-<section id="patients">
+<section id="patient">
+<div class="card">
 <h2>Patient Registration</h2>
-<input id="pname" placeholder="Patient Name">
-<input id="page" type="number" placeholder="Age">
-<select id="pgender">
+<input id="pname" placeholder="Patient name">
+<input id="age" type="number" placeholder="Age">
+<select id="gender">
 <option value="">Gender</option>
 <option>Male</option><option>Female</option><option>Other</option>
 </select>
-<input id="pcontact" placeholder="Contact (optional)">
-<textarea id="pcomplaint" placeholder="Chief complaints"></textarea>
-<textarea id="phistory" placeholder="Past and present history"></textarea>
+<input id="phone" placeholder="Phone">
+<textarea id="address" placeholder="Address"></textarea>
 <button onclick="savePatient()">Save Patient</button>
-<h3>Patient Records</h3>
-<div id="patientList"></div>
+<p id="pmsg"></p>
+</div>
+</section>
+
+<section id="case">
+<div class="card">
+<h2>Clinical Case Taking</h2>
+<input id="caseid" placeholder="Patient ID or name">
+<textarea id="complaint" placeholder="Chief complaints"></textarea>
+<textarea id="onset" placeholder="Onset and causation"></textarea>
+<textarea id="location" placeholder="Location and sensation"></textarea>
+<textarea id="modalities" placeholder="Aggravation and amelioration"></textarea>
+<textarea id="concomitant" placeholder="Associated symptoms"></textarea>
+<textarea id="mind" placeholder="Mental and emotional symptoms"></textarea>
+<textarea id="history" placeholder="Past and family history"></textarea>
+<textarea id="clinical" placeholder="Clinical examination, investigations and red flags"></textarea>
+<button onclick="saveCase()">Save Case</button>
+<button onclick="window.print()">Print Case</button>
+</div>
 </section>
 
 <section id="medica">
-<h2>Materia Medica Library</h2>
-<input id="medSearch" placeholder="Search medicine..." oninput="searchMed()">
-<div id="medicineList"></div>
+<div class="card">
+<h2>Materia Medica</h2>
+<input id="search" placeholder="Search medicine..." oninput="searchMedicine()">
+<div id="medicineResult"></div>
+</div>
 </section>
 
 <section id="repertory">
-<h2>Repertory Study</h2>
-<p>Sample educational rubrics. These are not a complete repertory.</p>
 <div class="card">
-<b>Mind – Fear</b>
-<p>Aconitum, Arsenicum album</p>
+<h2>Symptom Analysis & Repertory</h2>
+<p class="small">Educational sample rubrics only. Enter symptoms and assign grades after reviewing the original repertory.</p>
+<textarea id="symptoms" placeholder="Enter individual patient symptoms, one per line"></textarea>
+<p>Assign grade (1–4)</p>
+<select id="grade">
+<option value="1">1 - Low</option>
+<option value="2">2 - Moderate</option>
+<option value="3">3 - High</option>
+<option value="4">4 - Very high</option>
+</select>
+<input id="remedies" placeholder="Remedy names separated by commas">
+<button onclick="addRubric()">Add symptom grade</button>
+<div id="rubricResult"></div>
+<button onclick="analyse()">Calculate sample scores</button>
+<div id="analysis"></div>
 </div>
-<div class="card">
-<b>Mind – Restlessness</b>
-<p>Aconitum, Arsenicum album</p>
-</div>
-<div class="card">
-<b>Mind – Grief</b>
-<p>Ignatia</p>
-</div>
-<div class="card">
-<b>Stomach – Burning</b>
-<p>Arsenicum album, Phosphorus</p>
-</div>
-<p><small>Verify rubric wording and remedy grades against the original repertory edition.</small></p>
 </section>
 
-<section id="analysis">
-<h2>Case Analysis</h2>
-<textarea id="symptoms" placeholder="Enter patient's symptoms, location, sensation, modalities and concomitants"></textarea>
-<textarea id="mental" placeholder="Mental and emotional symptoms"></textarea>
-<textarea id="modalities" placeholder="Aggravation and amelioration"></textarea>
-<button onclick="analyze()">Review Case</button>
-<div id="result"></div>
+<section id="records">
+<div class="card">
+<h2>Patient Records</h2>
+<div id="patientRecords"></div>
+</div>
+<div class="card">
+<h2>Saved Cases</h2>
+<div id="caseRecords"></div>
+</div>
+<div class="card">
+<button onclick="window.print()">Print / Save PDF</button>
+</div>
 </section>
 
-</main>
 <script>
 function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+if(id==='records') refresh();
 }
 
 const medicines=[
-{name:"Aconitum napellus",key:"Sudden onset; fear and restlessness.",mind:"Fear, anxiety, agitation.",modal:"Often worse after fright or exposure to cold dry wind.",notes:"Review onset, associated symptoms and clinical red flags."},
-{name:"Abies canadensis",key:"Traditional materia medica describes digestive complaints and unusual hunger.",mind:"Review individual case details.",modal:"Verify in the original materia medica.",notes:"Traditional homeopathic description; evidence of efficacy is not established."},
-{name:"Arsenicum album",key:"Traditional keynote: burning complaints and restlessness.",mind:"Anxiety, fear and desire for company are described.",modal:"Compare aggravations and ameliorations from a verified source.",notes:"Traditional materia medica description."},
-{name:"Ignatia amara",key:"Traditionally associated with grief and emotional sensitivity.",mind:"Grief, sighing and changeable emotions.",modal:"Check individual modalities.",notes:"Traditional materia medica description."},
-{name:"Phosphorus",key:"Traditional keynote: thirst for cold drinks and burning sensations.",mind:"Sensitivity and desire for company are described.",modal:"Verify particulars and modalities.",notes:"Traditional materia medica description."}
+{name:"Aconitum napellus",key:"Sudden onset; fear; restlessness.",mind:"Fear and anxiety.",modal:"Traditional materia medica describes sudden complaints, often after fright or cold dry wind."},
+{name:"Arsenicum album",key:"Restlessness; anxiety; burning sensations.",mind:"Anxiety and fear.",modal:"Traditional materia medica describes chilliness and desire for company."},
+{name:"Bryonia alba",key:"Pain aggravated by movement.",mind:"Irritability.",modal:"Traditional materia medica describes relief from rest and pressure."},
+{name:"Carbo vegetabilis",key:"Weakness; flatulence; desire for air.",mind:"Mental exhaustion.",modal:"Traditional materia medica describes complaints associated with digestive discomfort."},
+{name:"Ignatia amara",key:"Grief; sighing; emotional sensitivity.",mind:"Suppressed grief.",modal:"Traditional materia medica describes symptoms associated with emotional distress."},
+{name:"Lycopodium clavatum",key:"Bloating; digestive complaints.",mind:"Lack of confidence.",modal:"Traditional materia medica describes complaints often worse in the afternoon."},
+{name:"Phosphorus",key:"Thirst for cold drinks; burning sensations.",mind:"Fear of being alone.",modal:"Traditional materia medica describes sensitivity and desire for company."}
 ];
 
-function renderMedicines(items){
-document.getElementById('medicineList').innerHTML=items.map(m=>`
-<div class="card">
-<h3>${m.name}</h3>
+function searchMedicine(){
+let q=document.getElementById('search').value.toLowerCase();
+let results=medicines.filter(m=>m.name.toLowerCase().includes(q));
+document.getElementById('medicineResult').innerHTML=results.map(m=>
+`<div class="card"><h3>${m.name}</h3>
 <p><b>Keynotes:</b> ${m.key}</p>
 <p><b>Mind:</b> ${m.mind}</p>
-<p><b>Modalities:</b> ${m.modal}</p>
-<p><b>Notes:</b> ${m.notes}</p>
-</div>`).join('');
+<p><b>Modalities:</b> ${m.modal}</p></div>`).join('')||'No medicine found';
 }
-function searchMed(){
-let q=document.getElementById('medSearch').value.toLowerCase();
-renderMedicines(medicines.filter(m=>m.name.toLowerCase().includes(q)));
-}
-renderMedicines(medicines);
+searchMedicine();
 
-function getPatients(){
-return JSON.parse(localStorage.getItem('bhavPatients')||'[]');
-}
+function getData(key){return JSON.parse(localStorage.getItem(key)||'[]')}
+function saveData(key,data){localStorage.setItem(key,JSON.stringify(data))}
+
 function savePatient(){
-let name=document.getElementById('pname').value.trim();
-if(!name){alert('Enter patient name');return;}
-let records=getPatients();
-records.push({
-name,age:document.getElementById('page').value,
-gender:document.getElementById('pgender').value,
-contact:document.getElementById('pcontact').value,
-complaint:document.getElementById('pcomplaint').value,
-history:document.getElementById('phistory').value
-});
-localStorage.setItem('bhavPatients',JSON.stringify(records));
-alert('Patient record saved in this browser.');
-document.getElementById('pname').value='';
-document.getElementById('page').value='';
-document.getElementById('pcontact').value='';
-document.getElementById('pcomplaint').value='';
-document.getElementById('phistory').value='';
-renderPatients();
+let p={id:Date.now(),name:pname.value,age:age.value,gender:gender.value,phone:phone.value,address:address.value};
+if(!p.name){alert('Enter patient name');return}
+let a=getData('patients');a.push(p);saveData('patients',a);
+pmsg.innerText='Patient saved successfully';
+['pname','age','phone','address'].forEach(x=>document.getElementById(x).value='');
 }
-function renderPatients(){
-document.getElementById('patientList').innerHTML=getPatients().map((p,i)=>`
-<div class="card">
-<b>${p.name}</b><p>Age: ${p.age} | ${p.gender}</p>
-<p>${p.complaint}</p>
-<button onclick="deletePatient(${i})">Delete</button>
-</div>`).join('');
+
+function saveCase(){
+let c={id:Date.now(),patient:caseid.value,complaint:complaint.value,onset:onset.value,location:location.value,modalities:modalities.value,concomitant:concomitant.value,mind:mind.value,history:history.value,clinical:clinical.value};
+let a=getData('cases');a.push(c);saveData('cases',a);
+alert('Case saved');
 }
-function deletePatient(i){
-if(confirm('Delete this patient record?')){
-let r=getPatients();r.splice(i,1);
-localStorage.setItem('bhavPatients',JSON.stringify(r));
-renderPatients();
+
+let rubrics=[];
+function addRubric(){
+let s=symptoms.value.trim();
+if(!s){alert('Enter symptoms');return}
+rubrics.push({symptom:s,grade:Number(grade.value),remedies:remedies.value.split(',').map(x=>x.trim()).filter(Boolean)});
+document.getElementById('rubricResult').innerHTML=rubrics.map(r=>`<p>${r.symptom} | Grade ${r.grade} | ${r.remedies.join(', ')}</p>`).join('');
+symptoms.value='';remedies.value='';
 }
+
+function analyse(){
+let scores={};
+rubrics.forEach(r=>r.remedies.forEach(m=>scores[m]=(scores[m]||0)+r.grade));
+let sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+document.getElementById('analysis').innerHTML=sorted.length?
+sorted.map(x=>`<p>${x[0]} — Score: ${x[1]}</p>`).join(''):
+'No graded symptoms yet';
 }
-function analyze(){
-let s=document.getElementById('symptoms').value;
-let m=document.getElementById('mental').value;
-let a=document.getElementById('modalities').value;
-document.getElementById('result').innerHTML=`
-<div class="card">
-<h3>Case Summary</h3>
-<p><b>Physical symptoms:</b> ${escapeText(s)}</p>
-<p><b>Mental symptoms:</b> ${escapeText(m)}</p>
-<p><b>Modalities:</b> ${escapeText(a)}</p>
-<p>Next: verify characteristic symptoms, clinical findings, differential diagnosis and repertory rubrics.</p>
-</div>`;
+
+function refresh(){
+patientRecords.innerHTML=getData('patients').map(p=>`<div class="card"><b>${p.name}</b><p>Age: ${p.age} | ${p.gender}</p><p>Phone: ${p.phone}</p><p>ID: ${p.id}</p></div>`).join('')||'No patients saved';
+caseRecords.innerHTML=getData('cases').map(c=>`<div class="card"><b>${c.patient}</b><p>${c.complaint}</p><p>${c.clinical}</p></div>`).join('')||'No cases saved';
 }
-function escapeText(t){
-return t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-renderPatients();
 </script>
 </body>
 </html>
-
-<section id="materia">
-  <h2>BHAVYANSH MATERIA MEDICA</h2>
-  <input id="medSearch" placeholder="Search medicine..." oninput="searchMedicine()">
-  <div id="medResult"></div>
-</section>
-
-<script>
-const medicines = [
-{
-name:"Aconitum napellus",
-keynotes:"Sudden onset, fear and restlessness.",
-mind:"Fear, anxiety, agitation.",
-modalities:"Often worse after fright or cold dry wind.",
-notes:"Review onset, associated symptoms and clinical red flags."
-},
-{
-name:"Arsenicum album",
-keynotes:"Restlessness, anxiety and burning sensations.",
-mind:"Fear, insecurity and desire for company.",
-modalities:"Often worse at night.",
-notes:"Compare the complete symptom picture."
-},
-{
-name:"Lycopodium",
-keynotes:"Bloating, digestive complaints and lack of confidence.",
-mind:"Anticipatory anxiety.",
-modalities:"Often worse in the late afternoon.",
-notes:"Assess individual symptoms and clinical context."
-}
-];
-
-function searchMedicine(){
- const q=document.getElementById("medSearch").value.toLowerCase();
- const found=medicines.filter(m=>m.name.toLowerCase().includes(q));
- document.getElementById("medResult").innerHTML=found.map(m=>`
- <article>
- <h3>${m.name}</h3>
- <p><b>Keynotes:</b> ${m.keynotes}</p>
- <p><b>Mind:</b> ${m.mind}</p>
- <p><b>Modalities:</b> ${m.modalities}</p>
- <p><b>Notes:</b> ${m.notes}</p>
- </article>`).join("") || "Medicine not found";
-}
-searchMedicine();
-</script>
-
-<section id="materia">
-  <h2>BHAVYANSH MATERIA MEDICA</h2>
-  <input id="medSearch" placeholder="Search medicine..." oninput="searchMedicine()">
-  <div id="medResult"></div>
-</section>
-
-<script>
-const medicines = [
-{
-name:"Aconitum napellus",
-keynotes:"Sudden onset, fear and restlessness.",
-mind:"Fear, anxiety, agitation.",
-modalities:"Often worse after fright or cold dry wind.",
-notes:"Review onset, associated symptoms and clinical red flags."
-},
-{
-name:"Arsenicum album",
-keynotes:"Restlessness, anxiety and burning sensations.",
-mind:"Fear, insecurity and desire for company.",
-modalities:"Often worse at night.",
-notes:"Compare the complete symptom picture."
-},
-{
-name:"Lycopodium",
-keynotes:"Bloating, digestive complaints and lack of confidence.",
-mind:"Anticipatory anxiety.",
-modalities:"Often worse in the late afternoon.",
-notes:"Assess individual symptoms and clinical context."
-}
-];
-
-function searchMedicine(){
- const q=document.getElementById("medSearch").value.toLowerCase();
- const found=medicines.filter(m=>m.name.toLowerCase().includes(q));
- document.getElementById("medResult").innerHTML=found.map(m=>`
- <article>
- <h3>${m.name}</h3>
- <p><b>Keynotes:</b> ${m.keynotes}</p>
- <p><b>Mind:</b> ${m.mind}</p>
- <p><b>Modalities:</b> ${m.modalities}</p>
- <p><b>Notes:</b> ${m.notes}</p>
- </article>`).join("") || "Medicine not found";
-}
-searchMedicine();
-</script>
