@@ -114,8 +114,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <section class="panel" id="materia">
 <h2>Materia Medica – Searchable Remedy Catalogue</h2>
-<p class="small">Traditional homeopathic materia medica study notes only. A listing is not evidence that a remedy is effective or safe for a condition.</p>
-<div class="field"><label for="remedySearch">Search medicine name</label><input id="remedySearch" placeholder="Search e.g. Aconitum, Arnica, Sulphur..."></div>
+<p class="small">Traditional homeopathic materia medica study notes only. Search by common name or Latin name (e.g. Arnica or Arnica montana). A listing is not evidence that a remedy is effective or safe for a condition.</p>
+<div class="field"><label for="remedySearch">Search medicine name</label><input id="remedySearch" placeholder="Search common name / scientific name / Hindi name..."></div>
 <div id="remedyList"></div>
 <div id="remedyDetail"></div>
 <div class="notice"><b>Safety:</b> Do not use this catalogue to self-diagnose, prescribe, or delay evidence-based medical care. Seek urgent medical help for breathing difficulty, chest pain, fainting, severe dehydration, confusion, severe or worsening pain, high/persistent fever, blood in vomit/stool, or any rapidly worsening condition.</div>
@@ -176,18 +176,38 @@ const remedies=[
 ["Ignatia amara","Traditional theme: grief and emotional sensitivity","Traditional texts describe sighing and variable mood.","Seek mental-health support when distress is persistent or severe."],
 ["Lycopodium clavatum","Traditional theme: digestive complaints and bloating","Traditional texts describe fullness and characteristic food-related symptoms.","Persistent vomiting, weight loss or severe pain needs medical review."],
 ["Nux vomica","Traditional theme: digestive upset and irritability","Traditional descriptions include sensitivity and sedentary habits.","Vomiting, blood, dehydration or severe pain needs urgent care."],
-["Phosphorus","Traditional themes include thirst and sensitivity","Traditional descriptions include desire for cold drinks and company.","Chest pain, bleeding or breathlessness requires urgent care."]
+["Phosphorus","Traditional themes include thirst and sensitivity","Traditional descriptions include desire for cold drinks and company.","Chest pain, bleeding or breathlessness requires urgent care."],
+["Arnica montana","Traditional keynote: soreness and bruised feeling","Traditional homeopathic texts describe soreness after physical strain or injury. This is a historical materia medica summary, not evidence of clinical benefit.","Suspected fracture, head injury, significant bleeding, severe pain or worsening injury needs prompt medical assessment."]
 ];
 const remedyNames=`Sulphur|Pulsatilla nigricans|Rhus toxicodendron|Apis mellifica|Gelsemium sempervirens|Hepar sulphuris|Mercurius solubilis|Silicea|Sepia|Natrum muriaticum|Chamomilla|Coffea cruda|Drosera|Ipecacuanha|Antimonium tartaricum|China officinalis|Ferrum phosphoricum|Kali carbonicum|Kali bichromicum|Lachesis|Ledum palustre|Ruta graveolens|Hypericum perforatum|Arnica montana|Calendula officinalis|Cantharis|Colocynthis|Dulcamara|Eupatorium perfoliatum|Podophyllum|Rheum|Aethusa cynapium|Abies canadensis|Actaea racemosa|Agaricus muscarius|Adonis vernalis|Aesculus hippocastanum|Baptisia tinctoria|Bovista|Crotalus horridus|Picricum acidum|Acidum phosphoricum|Acidum nitricum|Acidum muriaticum|Alumina|Ambra grisea|Anacardium orientale|Antimonium crudum|Argentum nitricum|Aurum metallicum|Baryta carbonica|Berberis vulgaris|Borax|Calcarea fluorica|Calcarea phosphorica|Causticum|Cina|Clematis erecta|Coccus cacti|Conium maculatum|Digitalis purpurea|Echinacea|Elaps corallinus|Fluoricum acidum|Graphites|Hamamelis virginiana|Hydrastis canadensis|Kali phosphoricum|Kreosotum|Lilium tigrinum|Magnesia phosphorica|Medorrhinum|Mezereum|Millefolium|Moschus|Muriaticum acidum|Petroleum|Phytolacca|Platina|Plumbum metallicum|Sabina|Sanguinaria canadensis|Spongia tosta|Staphysagria|Stramonium|Thuja occidentalis|Veratrum album|Zincum metallicum`.split("|");
 const detailed=new Map(remedies.map(r=>[r[0],r]));
 const allNames=[...new Set([...remedies.map(r=>r[0]),...remedyNames])].sort((a,b)=>a.localeCompare(b));
+const aliases={
+ "aconitum napellus":["aconite","monkshood","aconitum"],
+ "arnica montana":["arnica","leopard's bane"],
+ "arsenicum album":["arsenicum","arsenic album"],
+ "belladonna":["deadly nightshade"],
+ "bryonia alba":["bryonia"],
+ "carbo vegetabilis":["carbo veg","vegetable charcoal"],
+ "ignatia amara":["ignatia","st ignatius bean"],
+ "lycopodium clavatum":["lycopodium","club moss"],
+ "nux vomica":["nux"],
+ "phosphorus":["phosphorus"],
+ "rhus toxicodendron":["rhus tox","poison ivy"],
+ "pulsatilla nigricans":["pulsatilla","wind flower"],
+ "hypericum perforatum":["hypericum","st john's wort"],
+ "arnica montana":["arnica","leopard's bane"],
+ "abies canadensis":["abies","canada balsam"]
+};
+function aliasesFor(name){return aliases[name.toLowerCase()]||[];}
 function renderRemedies(){
- const q=$("remedySearch").value.toLowerCase();const filtered=allNames.filter(n=>n.toLowerCase().includes(q));
- $("remedyList").innerHTML=filtered.length?filtered.map(n=>`<div class="item"><strong>${esc(n)}</strong> <span class="small">${detailed.has(n)?"Detailed study note available":"Name catalogue entry"}</span> <button class="action secondary" onclick="showRemedy('${esc(n)}')">View</button></div>`).join(""):'<div class="empty">No matching medicine found.</div>';
+ const q=$("remedySearch").value.trim().toLowerCase();
+ const filtered=allNames.filter(n=>!q||n.toLowerCase().includes(q)||aliasesFor(n).some(a=>a.includes(q)));
+ $("remedyList").innerHTML=filtered.length?filtered.map(n=>`<div class="item"><strong>${esc(n)}</strong> <span class="small">${detailed.has(n)?"Detailed study note available":"Name catalogue entry"}${aliasesFor(n).length?" · Also known as: "+esc(aliasesFor(n).join(", ")):""}</span> <button class="action secondary" onclick="showRemedy('${esc(n)}')">View</button></div>`).join(""):'<div class="empty">No matching medicine found. Try the full Latin name or another spelling.</div>';
 }
 function showRemedy(name){
  const r=detailed.get(name);
- $("remedyDetail").innerHTML=r?`<div class="item"><h3>${esc(r[0])}</h3><p><b>Traditional keynotes:</b> ${esc(r[1])}</p><p><b>Traditional study description:</b> ${esc(r[2])}</p><p><b>Safety note:</b> ${esc(r[3])}</p><p class="small">These are brief educational summaries of traditional homeopathic materia medica, not clinical evidence or prescribing guidance.</p></div>`:`<div class="item"><h3>${esc(name)}</h3><p>This name is included in the searchable catalogue. A detailed, source-checked profile has not yet been added.</p><p class="small">Do not infer indications, potency or dosage from the name alone.</p></div>`;
+ $("remedyDetail").innerHTML=r?`<div class="item"><h3>${esc(r[0])}</h3><p><b>Traditional keynotes:</b> ${esc(r[1])}</p><p><b>Traditional study description:</b> ${esc(r[2])}</p><p><b>Safety note:</b> ${esc(r[3])}</p><p class="small">Educational summary of traditional homeopathic materia medica. It does not establish effectiveness or replace medical assessment. No potency or dose is provided.</p></div>`:`<div class="item"><h3>${esc(name)}</h3><p>This name is in the searchable catalogue. A detailed, source-checked profile has not yet been added.</p><p class="small">Do not infer indications, potency or dosage from the name alone.</p></div>`;
 }
 $("remedySearch").addEventListener("input",renderRemedies);
 refreshPatientSelects();renderPatients();renderFollowups();renderRemedies();
