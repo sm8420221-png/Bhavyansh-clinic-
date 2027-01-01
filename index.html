@@ -177,7 +177,8 @@ const remedies=[
 ["Lycopodium clavatum","Traditional theme: digestive complaints and bloating","Traditional texts describe fullness and characteristic food-related symptoms.","Persistent vomiting, weight loss or severe pain needs medical review."],
 ["Nux vomica","Traditional theme: digestive upset and irritability","Traditional descriptions include sensitivity and sedentary habits.","Vomiting, blood, dehydration or severe pain needs urgent care."],
 ["Phosphorus","Traditional themes include thirst and sensitivity","Traditional descriptions include desire for cold drinks and company.","Chest pain, bleeding or breathlessness requires urgent care."],
-["Arnica montana","Traditional keynote: soreness and bruised feeling","Traditional homeopathic texts describe soreness after physical strain or injury. This is a historical materia medica summary, not evidence of clinical benefit.","Suspected fracture, head injury, significant bleeding, severe pain or worsening injury needs prompt medical assessment."]
+["Arnica montana","Traditional keynote: soreness and bruised feeling","Traditional homeopathic texts describe soreness after physical strain or injury. This is a historical materia medica summary, not evidence of clinical benefit.","Suspected fracture, head injury, significant bleeding, severe pain or worsening injury needs prompt medical assessment."],
+["Sulphur","Traditional themes: heat, itching and burning sensations","Traditional materia medica texts describe a range of skin and digestive complaints. These historical descriptions are not evidence that the remedy treats those conditions.","A new, spreading or infected rash, severe itching, fever, or persistent digestive symptoms needs medical assessment."]
 ];
 const remedyNames=`Sulphur|Pulsatilla nigricans|Rhus toxicodendron|Apis mellifica|Gelsemium sempervirens|Hepar sulphuris|Mercurius solubilis|Silicea|Sepia|Natrum muriaticum|Chamomilla|Coffea cruda|Drosera|Ipecacuanha|Antimonium tartaricum|China officinalis|Ferrum phosphoricum|Kali carbonicum|Kali bichromicum|Lachesis|Ledum palustre|Ruta graveolens|Hypericum perforatum|Arnica montana|Calendula officinalis|Cantharis|Colocynthis|Dulcamara|Eupatorium perfoliatum|Podophyllum|Rheum|Aethusa cynapium|Abies canadensis|Actaea racemosa|Agaricus muscarius|Adonis vernalis|Aesculus hippocastanum|Baptisia tinctoria|Bovista|Crotalus horridus|Picricum acidum|Acidum phosphoricum|Acidum nitricum|Acidum muriaticum|Alumina|Ambra grisea|Anacardium orientale|Antimonium crudum|Argentum nitricum|Aurum metallicum|Baryta carbonica|Berberis vulgaris|Borax|Calcarea fluorica|Calcarea phosphorica|Causticum|Cina|Clematis erecta|Coccus cacti|Conium maculatum|Digitalis purpurea|Echinacea|Elaps corallinus|Fluoricum acidum|Graphites|Hamamelis virginiana|Hydrastis canadensis|Kali phosphoricum|Kreosotum|Lilium tigrinum|Magnesia phosphorica|Medorrhinum|Mezereum|Millefolium|Moschus|Muriaticum acidum|Petroleum|Phytolacca|Platina|Plumbum metallicum|Sabina|Sanguinaria canadensis|Spongia tosta|Staphysagria|Stramonium|Thuja occidentalis|Veratrum album|Zincum metallicum`.split("|");
 const detailed=new Map(remedies.map(r=>[r[0],r]));
@@ -202,7 +203,14 @@ const aliases={
 function aliasesFor(name){return aliases[name.toLowerCase()]||[];}
 function renderRemedies(){
  const q=$("remedySearch").value.trim().toLowerCase();
- const filtered=allNames.filter(n=>!q||n.toLowerCase().includes(q)||aliasesFor(n).some(a=>a.includes(q)));
+ const matches=allNames.filter(n=>!q||n.toLowerCase().includes(q)||aliasesFor(n).some(a=>a.includes(q)));
+ const rank=n=>{
+   if(!q)return 2;
+   if(n.toLowerCase()===q||aliasesFor(n).some(a=>a===q))return 0;
+   if(n.toLowerCase().startsWith(q)||aliasesFor(n).some(a=>a.startsWith(q)))return 1;
+   return 2;
+ };
+ const filtered=matches.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
  $("remedyList").innerHTML=filtered.length?filtered.map(n=>`<div class="item"><strong>${esc(n)}</strong> <span class="small">${detailed.has(n)?"Detailed study note available":"Name catalogue entry"}${aliasesFor(n).length?" · Also known as: "+esc(aliasesFor(n).join(", ")):""}</span> <button class="action secondary" onclick="showRemedy('${esc(n)}')">View</button></div>`).join(""):'<div class="empty">No matching medicine found. Try the full Latin name or another spelling.</div>';
 }
 function showRemedy(name){
