@@ -1,10 +1,9 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhavyansh Homeopathy Clinic</title>
 <style>
 body{font-family:Arial;background:#eef5f0;margin:0;padding:15px;color:#26352c}
@@ -15,6 +14,11 @@ button{background:#176b45;color:white;border:0;font-size:16px}
 .remedy{border-bottom:1px solid #ddd;padding:10px}
 .detail{display:none;background:#f0f7f1;padding:12px;margin-top:8px}
 h3{color:#176b45}
+@media print{
+body{background:white;padding:0}
+header,section:not(#prescription),.no-print{display:none!important}
+#prescription{display:block!important;border:0}
+}
 </style>
 </head>
 <body>
@@ -41,6 +45,32 @@ h3{color:#176b45}
 </section>
 
 <section>
+<h3>PDF Prescription</h3>
+<input id="pname" placeholder="Patient Name">
+<input id="page" placeholder="Age">
+<input id="pdate" type="date">
+<textarea id="diagnosis" placeholder="Clinical Assessment / Diagnosis"></textarea>
+<input id="medicine" placeholder="Medicine Name">
+<input id="potency" placeholder="Potency">
+<input id="dose" placeholder="Dosage and Instructions">
+<input id="duration" placeholder="Duration">
+<textarea id="advice" placeholder="Other Advice / Follow-up"></textarea>
+<button onclick="makePrescription()">Generate Prescription</button>
+</section>
+
+<section id="prescription" style="display:none">
+<h2 style="text-align:center">Bhavyansh Homeopathy Clinic</h2>
+<p style="text-align:center">Dr. Sunil Kumar Meena | Reg. No. 6728</p>
+<hr>
+<h3>Patient Prescription</h3>
+<div id="printData"></div>
+<hr>
+<p>Doctor's Signature: __________________</p>
+<p>Udaipurwati</p>
+<button class="no-print" onclick="window.print()">Print / Save as PDF</button>
+</section>
+
+<section>
 <h3>Materia Medica</h3>
 <input id="search" placeholder="Search medicine..." oninput="showRemedies()">
 <div id="remedies"></div>
@@ -50,34 +80,43 @@ h3{color:#176b45}
 const medicines=[
 ["Aconitum napellus","Sudden onset; fear and restlessness.","Fear, anxiety and agitation.","Traditional materia medica associates it with sudden complaints, fright and cold dry wind."],
 ["Arsenicum album","Restlessness, anxiety and burning sensations.","Fear, insecurity and desire for company.","Traditional materia medica keynotes; assess the complete case."],
-["Belladonna","Sudden onset; marked sensitivity.","May include agitation and heightened sensitivity.","Traditional materia medica keynotes; assess the complete case."],
+["Belladonna","Sudden onset; marked sensitivity.","Agitation and heightened sensitivity.","Traditional materia medica keynotes; assess the complete case."],
 ["Bryonia alba","Pain aggravated by movement; desire for rest.","Irritability.","Traditional materia medica associates complaints with movement aggravation."],
-["Calcarea carbonica","Traditional keynote: chilliness and easy fatigue.","Anxiety and apprehension.","Assess individual symptoms and modalities."],
-["Carbo vegetabilis","Traditional keynote: weakness and bloating.","Desire for fresh air.","Assess the complete case."],
-["Ignatia amara","Traditional keynote: complaints associated with grief.","Mood changes and sighing.","Traditional materia medica describes grief-related symptoms."],
-["Lycopodium clavatum","Traditional keynote: bloating and digestive complaints.","Lack of confidence.","Assess the complete case."],
-["Nux vomica","Traditional keynote: digestive complaints and irritability.","Irritability and sensitivity.","Assess the complete case."],
-["Phosphorus","Traditional keynote: thirst for cold drinks and sensitivity.","Fear and desire for company.","Assess the complete case."]
+["Calcarea carbonica","Chilliness and easy fatigue.","Anxiety and apprehension.","Assess individual symptoms and modalities."],
+["Carbo vegetabilis","Weakness and bloating.","Desire for fresh air.","Assess the complete case."],
+["Ignatia amara","Complaints associated with grief.","Mood changes and sighing.","Traditional materia medica describes grief-related symptoms."],
+["Lycopodium clavatum","Bloating and digestive complaints.","Lack of confidence.","Assess the complete case."],
+["Nux vomica","Digestive complaints and irritability.","Irritability and sensitivity.","Assess the complete case."],
+["Phosphorus","Thirst for cold drinks and sensitivity.","Fear and desire for company.","Assess the complete case."]
 ];
 
 function showRemedies(){
 let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("remedies").innerHTML="";
-medicines.filter(m=>m[0].toLowerCase().includes(q)).forEach((m,i)=>{
+let box=document.getElementById("remedies");
+box.innerHTML="";
+medicines.filter(m=>m[0].toLowerCase().includes(q)).forEach(m=>{
 let d=document.createElement("div");
 d.className="remedy";
-d.innerHTML="<b>"+m[0]+"</b><button type='button'>View Description</button><div class='detail'><p><b>Keynotes:</b> "+m[1]+"</p><p><b>Mind:</b> "+m[2]+"</p><p><b>Notes:</b> "+m[3]+"</p></div>";
-d.querySelector("button").onclick=()=>{
-let detail=d.querySelector(".detail");
-detail.style.display=detail.style.display==="block"?"none":"block";
-};
-document.getElementById("remedies").appendChild(d);
+let title=document.createElement("b");
+title.textContent=m[0];
+let btn=document.createElement("button");
+btn.textContent="View Description";
+let detail=document.createElement("div");
+detail.className="detail";
+[m[1],m[2],m[3]].forEach((v,i)=>{
+let p=document.createElement("p");
+p.textContent=["Keynotes: ","Mind: ","Notes: "][i]+v;
+detail.appendChild(p);
+});
+btn.onclick=()=>detail.style.display=detail.style.display==="block"?"none":"block";
+d.append(title,btn,detail);
+box.appendChild(d);
 });
 }
 
 function savePatient(){
 let n=document.getElementById("name").value.trim();
-if(!n){document.getElementById("message").innerText="Enter patient name";return;}
+if(!n){alert("Enter patient name");return;}
 let p={
 name:n,
 age:document.getElementById("age").value,
@@ -87,15 +126,49 @@ complaint:document.getElementById("complaint").value
 let list=JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
 list.push(p);
 localStorage.setItem("bhavyanshPatients",JSON.stringify(list));
-document.getElementById("message").innerText="Patient saved successfully";
+document.getElementById("message").textContent="Patient saved successfully";
 showPatients();
 }
+
 function showPatients(){
 let list=JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
-document.getElementById("records").innerHTML=list.map((p,i)=>
-"<div class='remedy'><b>"+p.name+"</b><p>Age: "+p.age+"</p><p>"+p.complaint+"</p></div>"
-).join("");
+let box=document.getElementById("records");
+box.innerHTML="";
+list.forEach(p=>{
+let d=document.createElement("div");
+d.className="remedy";
+d.textContent=p.name+" | Age: "+p.age+" | "+p.complaint;
+box.appendChild(d);
+});
 }
+
+function makePrescription(){
+let get=id=>document.getElementById(id).value.trim();
+if(!get("pname")){alert("Enter patient name");return;}
+let fields=[
+["Patient Name",get("pname")],
+["Age",get("page")],
+["Date",get("pdate")],
+["Clinical Assessment",get("diagnosis")],
+["Medicine",get("medicine")],
+["Potency",get("potency")],
+["Dosage",get("dose")],
+["Duration",get("duration")],
+["Advice / Follow-up",get("advice")]
+];
+let box=document.getElementById("printData");
+box.innerHTML="";
+fields.forEach(([label,value])=>{
+let p=document.createElement("p");
+let b=document.createElement("b");
+b.textContent=label+": ";
+p.append(b,document.createTextNode(value||"—"));
+box.appendChild(p);
+});
+document.getElementById("prescription").style.display="block";
+document.getElementById("prescription").scrollIntoView();
+}
+
 showRemedies();
 showPatients();
 </script>
