@@ -7,29 +7,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bhavyansh Homeopathy Clinic</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f7f5;color:#222}
-header{background:#176b50;color:white;padding:18px;text-align:center}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:white}
-button{padding:10px;border:0;border-radius:6px;background:#176b50;color:white}
+body{font-family:Arial;background:#f1f5f4;margin:0;color:#20332d}
+header{background:#176b50;color:white;padding:20px;text-align:center}
+nav{display:flex;overflow:auto;background:#dcece5}
+nav button{flex:1;padding:13px 8px;border:0;background:transparent;font-weight:bold;white-space:nowrap}
 main{padding:15px}
-section{background:white;padding:15px;margin:12px 0;border-radius:8px}
-input,textarea{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}
+section{display:none;background:white;padding:16px;border-radius:12px;margin-bottom:15px}
+section.active{display:block}
+h2{color:#176b50}
+input,textarea,select{width:100%;box-sizing:border-box;padding:11px;margin:7px 0;border:1px solid #bbb;border-radius:6px}
+button.action{background:#176b50;color:white;border:0;padding:12px;border-radius:7px;margin:5px 0}
+.result{padding:12px;background:#edf5f0;border-radius:8px;margin:8px 0}
+small{color:#666}
 </style>
 </head>
 <body>
 <header>
-<h2>Bhavyansh Homeopathy Clinic</h2>
-<p>Patient Records & Materia Medica</p>
+<h2 style="color:white">BHAVYANSH</h2>
+Homeopathy Clinic Management Software
 </header>
 <nav>
 <button onclick="show('home')">Home</button>
-<button onclick="show('patients')">Patients</button>
-<button onclick="show('medicines')">Materia Medica</button>
-<button onclick="show('case')">Case Taking</button>
+<button onclick="show('patient')">Patients</button>
+<button onclick="show('materia')">Materia Medica</button>
 <button onclick="show('repertory')">Repertory</button>
+<button onclick="show('case')">Case Taking</button>
 <button onclick="show('prescription')">Prescription</button>
 </nav>
 <main>
+
+<section id="home" class="active">
+<h2>Welcome to Bhavyansh Clinic</h2>
+<p>Patient management and homeopathic study system.</p>
+<div id="count" class="result">Registered patients: 0</div>
+<button class="action" onclick="show('patient')">Register Patient</button>
+</section>
+
+<section id="patient">
+<h2>Patient Registration</h2>
+<input id="pname" placeholder="Patient name">
+<input id="age" type="number" placeholder="Age">
+<select id="gender">
+<option value="">Select gender</option>
+<option>Male</option><option>Female</option><option>Other</option>
+</select>
+<input id="phone" placeholder="Mobile number">
+<textarea id="address" placeholder="Address"></textarea>
+<textarea id="complaint" placeholder="Main complaints"></textarea>
+<button class="action" onclick="savePatient()">Save Patient</button>
+<h3>Patient Records</h3>
+<div id="patients"></div>
+</section>
+
+<section id="materia">
+<h2>Materia Medica Library</h2>
+<input id="medsearch" placeholder="Search medicine..." oninput="searchMedicine()">
+<div id="medresults"></div>
+</section>
+
+<section id="repertory">
+<h2>Repertory Search</h2>
+<input id="rubricsearch" placeholder="Search symptom or rubric..." oninput="searchRubric()">
+<div id="rubricresults"></div>
+<small>Educational sample rubrics only. Verify all rubric wording and remedy relationships in authoritative repertories.</small>
+</section>
+
+<section id="case">
+<h2>Case Taking</h2>
+<input id="cname" placeholder="Patient name">
+<textarea id="onset" placeholder="Onset and duration"></textarea>
+<textarea id="location" placeholder="Location and sensation"></textarea>
+<textarea id="modalities" placeholder="Aggravation and amelioration"></textarea>
+<textarea id="mind" placeholder="Mental and emotional symptoms"></textarea>
+<textarea id="physical" placeholder="Physical generals: sleep, thirst, appetite, temperature"></textarea>
+<textarea id="history" placeholder="Past and family history"></textarea>
+<button class="action" onclick="saveCase()">Save Case Notes</button>
+<p id="casesaved"></p>
+</section>
+
+<section id="prescription">
+<h2>Prescription</h2>
+<input id="rxname" placeholder="Patient name">
+<input id="rxdate" type="date">
+<textarea id="rxmedicine" placeholder="Medicine, potency and dosage"></textarea>
+<textarea id="rxadvice" placeholder="Advice and follow-up"></textarea>
+<button class="action" onclick="printRx()">Print / Save PDF</button>
+<small>Review medicine, dosage and patient safety before issuing a prescription.</small>
+</section>
+
 </main>
+<script>
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+updatePatients();
+}
+function getPatients(){
+return JSON.parse(localStorage.getItem('bhavPatients')||'[]');
+}
+function savePatient(){
+let name=document.getElementById('pname').value.trim();
+if(!name){alert('Enter patient name');return;}
+let p=getPatients();
+p.push({
+name,age:document.getElementById('age').value,
+gender:document.getElementById('gender').value,
+phone:document.getElementById('phone').value,
+address:document.getElementById('address').value,
+complaint:document.getElementById('complaint').value
+});
+localStorage.setItem('bhavPatients',JSON.stringify(p));
+alert('Patient saved');
+document.querySelectorAll('#patient input,#patient textarea').forEach(x=>x.value='');
+updatePatients();
+}
+function updatePatients(){
+let p=getPatients();
+document.getElementById('patients').innerHTML=p.map((x,i)=>
+'<div class="result"><b>'+escapeHTML(x.name)+'</b><br>Age: '+escapeHTML(x.age||'-')+
+'<br>Gender: '+escapeHTML(x.gender||'-')+
+'<br>Phone: '+escapeHTML(x.phone||'-')+
+'<br>Complaint: '+escapeHTML(x.complaint||'-')+
+'<br><button class="action" onclick="deletePatient('+i+')">Delete</button></div>'
+).join('')||'No patients registered';
+document.getElementById('count').textContent='Registered patients: '+p.length;
+}
+function deletePatient(i){
+if(confirm('Delete this patient?')){
+let p=getPatients();p.splice(i,1);
+localStorage.setItem('bhavPatients',JSON.stringify(p));updatePatients();
+}}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const medicines=[
+{name:'Aconitum napellus',key:'Sudden onset; fear and restlessness.',mind:'Fear, anxiety and agitation.',notes:'Traditional materia medica associates this remedy with sudden complaints, fright and cold dry wind.'},
+{name:'Arsenicum album',key:'Restlessness, anxiety and burning sensations.',mind:'Fear, insecurity and desire for company.',notes:'Traditional materia medica keynotes; verify the complete case.'},
+{name:'Belladonna',key:'Sudden, intense complaints.',mind:'Excitement and sensitivity.',notes:'Traditional materia medica description.'},
+{name:'Bryonia alba',key:'Worse from movement; desire for rest.',mind:'Irritability and desire to be quiet.',notes:'Traditional materia medica description.'},
+{name:'Carbo vegetabilis',key:'Weakness and marked debility.',mind:'Desire for air and fanning.',notes:'Traditional materia medica description.'},
+{name:'Ignatia amara',key:'Grief and emotional sensitivity.',mind:'Sighing and changing moods.',notes:'Traditional materia medica description.'},
+{name:'Lycopodium clavatum',key:'Digestive complaints and characteristic symptom patterns.',mind:'Anticipatory anxiety and lack of confidence.',notes:'Traditional materia medica description.'},
+{name:'Phosphorus',key:'Sensitivity and thirst for cold drinks.',mind:'Desire for company; fear of being alone.',notes:'Traditional materia medica description.'},
+{name:'Pulsatilla',key:'Variable symptoms and characteristic modalities.',mind:'Emotional sensitivity and desire for consolation.',notes:'Traditional materia medica description.'},
+{name:'Nux vomica',key:'Digestive complaints and sensitivity to stimuli.',mind:'Irritability and impatience.',notes:'Traditional materia medica description.'}
+];
+function searchMedicine(){
+let q=document.getElementById('medsearch').value.toLowerCase();
+let list=medicines.filter(m=>(m.name+' '+m.key+' '+m.mind).toLowerCase().includes(q));
+document.getElementById('medresults').innerHTML=list.map(m=>
+'<div class="result"><h3>'+m.name+'</h3><b>Keynotes:</b> '+m.key+
+'<br><b>Mind:</b> '+m.mind+'<br><b>Notes:</b> '+m.notes+'</div>'
+).join('')||'No matching medicine found';
+}
+const rubrics=[
+{symptom:'Fear',remedies:'Aconitum, Arsenicum album, Phosphorus'},
+{symptom:'Grief',remedies:'Ignatia, Natrum muriaticum'},
+{symptom:'Complaints worse from motion',remedies:'Bryonia'},
+{symptom:'Desire for company',remedies:'Phosphorus'},
+{symptom:'Anticipatory anxiety',remedies:'Gelsemium, Lycopodium'},
+{symptom:'Desire for cold drinks',remedies:'Phosphorus'},
+{symptom:'Restlessness',remedies:'Aconitum, Arsenicum album'}
+];
+function searchRubric(){
+let q=document.getElementById('rubricsearch').value.toLowerCase();
+let r=rubrics.filter(x=>(x.symptom+' '+x.remedies).toLowerCase().includes(q));
+document.getElementById('rubricresults').innerHTML=r.map(x=>
+'<div class="result"><b>'+x.symptom+'</b><br>Study remedies: '+x.remedies+'</div>'
+).join('')||'No matching sample rubric';
+}
+function saveCase(){
+let data={
+name:document.getElementById('cname').value,
+onset:document.getElementById('onset').value,
+location:document.getElementById('location').value,
+modalities:document.getElementById('modalities').value,
+mind:document.getElementById('mind').value,
+physical:document.getElementById('physical').value,
+history:document.getElementById('history').value
+};
+localStorage.setItem('bhavCase',JSON.stringify(data));
+document.getElementById('casesaved').textContent='Case notes saved on this device.';
+}
+function printRx(){
+let name=document.getElementById('rxname').value;
+let date=document.getElementById('rxdate').value;
+let med=document.getElementById('rxmedicine').value;
+let advice=document.getElementById('rxadvice').value;
+let w=window.open('','_blank');
+if(!w){alert('Allow pop-ups to print');return;}
+w.document.write('<html><body style="font-family:Arial;padding:30px"><h1>BHAVYANSH HOMEOPATHY CLINIC</h1><hr><h3>Prescription</h3><p>Patient: '+escapeHTML(name)+'</p><p>Date: '+escapeHTML(date)+'</p><h3>Prescription details</h3><p>'+escapeHTML(med).replace(/\n/g,'<br>')+'</p><h3>Advice</h3><p>'+escapeHTML(advice).replace(/\n/g,'<br>')+'</p><hr><p>Doctor signature: __________________</p></body></html>');
+w.document.close();w.print();
+}
+updatePatients();
+searchMedicine();
+searchRubric();
+</script>
 </body>
 </html>
