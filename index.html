@@ -3,166 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#176b58">
-<title>Bhavyansh Homeopathy Clinic – Version 7.1</title>
+<title>Bhavyansh Homeopathy Clinic V7.2</title>
 <style>
-:root{--green:#176b58;--light:#eaf5f1;--ink:#20312c;--muted:#65756f;--line:#d9e5df;--red:#a33434}
-*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:var(--ink);font:16px Arial,sans-serif}
-header{background:var(--green);color:white;padding:20px 14px;text-align:center}header h1{margin:0 0 6px;font-size:24px}header p{margin:4px}
-main{max-width:1050px;margin:16px auto;padding:0 12px}.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
-.tabs button{white-space:nowrap;border:1px solid var(--green);background:white;color:var(--green);border-radius:22px;padding:10px 13px;font-weight:bold}
-.tabs button.active,.action{background:var(--green);color:white}.panel{display:none;background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px #163c2b0b}.panel.active{display:block}
-h2{margin:0 0 14px;color:var(--green);font-size:21px}h3{margin:16px 0 8px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px}
-input,textarea,select{width:100%;padding:11px;border:1px solid #bdcec5;border-radius:8px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:76px;resize:vertical}.field{margin-bottom:11px}
-button{cursor:pointer}button.action,button.secondary,button.danger{border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px 4px 4px 0}
-button.secondary{background:#e8f1ed;color:var(--green);border:1px solid #b8d2c6}button.danger{background:#fff0f0;color:var(--red);border:1px solid #e6bcbc}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;background:white}.item strong{color:var(--green)}
-.muted,.small{color:var(--muted);font-size:13px}.empty{padding:15px;background:#f7faf8;border-radius:8px;color:var(--muted)}
-.notice{background:#fff8e6;border-left:4px solid #d6a53a;padding:11px;border-radius:5px;font-size:14px;line-height:1.45;margin:12px 0}
-#prescription{border:1px solid #b9c9c0;padding:17px;margin-top:12px;background:white}.rxhead{text-align:center;border-bottom:2px solid var(--green);padding-bottom:10px}
-.rxhead h2{margin:0}.rxline{border-bottom:1px solid #ccd7d1;padding:8px 0;min-height:32px}.rxfooter{margin-top:35px;display:flex;justify-content:space-between;gap:15px}
-table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left;font-size:14px}th{background:var(--light)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(max-width:560px){header h1{font-size:21px}.panel{padding:12px}.rxfooter{font-size:13px}}
-@media print{body{background:white}header,.tabs,.panel:not(#rxPanel),#rxPanel>h2,#rxPanel>.no-print,footer{display:none!important}main{margin:0;padding:0;max-width:none}.panel#rxPanel{display:block;border:0;padding:0;margin:0}#prescription{border:0;margin:0;padding:8mm}.notice{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#eef4f0;font-family:Arial,sans-serif;color:#24312b}
+header{background:#176b50;color:#fff;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 7px}header p{margin:4px 0;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #0001}
+button,.btn{border:0;border-radius:7px;padding:10px 13px;background:#176b50;color:white;font-weight:600;cursor:pointer}
+nav button{background:#e3eee8;color:#176b50}nav button.active{background:#176b50;color:#fff}
+main{max-width:1000px;margin:16px auto;padding:0 12px}.panel{display:none;background:#fff;border-radius:12px;padding:17px;margin-bottom:16px;box-shadow:0 2px 9px #0000000c}.panel.active{display:block}
+h2{color:#176b50;margin:0 0 14px;font-size:20px}h3{margin:14px 0 8px;color:#176b50}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8d0;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.secondary{background:#60776b}.danger{background:#a93232}.light{background:#e8f0eb;color:#176b50}
+.item{border:1px solid #dce7e0;border-radius:9px;padding:12px;margin:10px 0}.item h3{margin:0 0 6px}
+.muted{color:#68776e;font-size:13px}.notice{background:#fff6df;border-left:4px solid #d69e22;padding:10px;border-radius:5px;font-size:13px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:9px;border-bottom:1px solid #e1e8e3;text-align:left;font-size:14px;vertical-align:top}th{background:#edf5ef}
+.rxrow{border:1px solid #dce7e0;border-radius:8px;padding:10px;margin:10px 0}.rxrow .grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+footer{text-align:center;color:#65756b;padding:20px;font-size:12px}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:#fff}.panel{display:none!important}#printArea{display:block!important;box-shadow:none;padding:0}main{margin:0;max-width:none}}
 </style>
 </head>
 <body>
-<header><h1>Bhavyansh Homeopathy Clinic</h1><p><b>Dr. Sunil Kumar Meena</b> | Reg. No. 6728</p><p>Udaipurwati</p><p><b>Version 7.1</b></p></header>
-<main>
-<nav class="tabs" aria-label="Clinic sections">
-<button class="active" data-tab="registration">Registration</button><button data-tab="records">Patient Records</button><button data-tab="history">Complete History</button><button data-tab="followup">Follow-up</button><button data-tab="rxPanel">PDF Prescription</button><button data-tab="backup">Backup / Restore</button><button data-tab="materia">Materia Medica</button>
+<header><h1>Bhavyansh Homeopathy Clinic</h1><p><b>Dr. Sunil Kumar Meena</b> | Reg. No. 6728</p><p>Udaipurwati | Clinic Management Software – Version 7.2</p></header>
+<nav class="no-print">
+<button class="active" data-tab="registration">Registration</button><button data-tab="records">Patient Records</button><button data-tab="history">Complete History</button><button data-tab="followup">Follow-up</button><button data-tab="prescription">PDF Prescription</button><button data-tab="materia">Materia Medica</button><button data-tab="backup">Backup / Restore</button>
 </nav>
-
-<section class="panel active" id="registration">
-<h2 id="formTitle">Patient Registration</h2>
-<form id="patientForm">
-<input type="hidden" id="editId">
+<main>
+<section id="registration" class="panel active">
+<h2>Patient Registration</h2>
+<form id="patientForm"><input type="hidden" id="editId">
 <div class="grid">
-<div class="field"><label for="pname">Patient Name *</label><input id="pname" required></div>
-<div class="field"><label for="page">Age</label><input id="page" type="number" min="0" max="120"></div>
-<div class="field"><label for="pgender">Gender</label><select id="pgender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-<div class="field"><label for="pmobile">Mobile Number</label><input id="pmobile" inputmode="tel" maxlength="20"></div>
-<div class="field"><label for="paddress">Address</label><input id="paddress"></div>
-<div class="field"><label for="pdate">Registration Date</label><input id="pdate" type="date"></div>
-</div>
-<h3>Clinical History</h3>
-<div class="grid">
-<div class="field"><label for="pcomplaint">Chief Complaint *</label><textarea id="pcomplaint" required></textarea></div>
-<div class="field"><label for="ponset">Onset / Duration</label><textarea id="ponset"></textarea></div>
-<div class="field"><label for="phistory">Past / Medical History</label><textarea id="phistory"></textarea></div>
-<div class="field"><label for="ptreatment">Previous Treatment / Medicines</label><textarea id="ptreatment"></textarea></div>
-<div class="field"><label for="pfamily">Family History</label><textarea id="pfamily"></textarea></div>
-<div class="field"><label for="ppersonal">Personal History (sleep, appetite, thirst etc.)</label><textarea id="ppersonal"></textarea></div>
-<div class="field"><label for="pgeneral">General / Physical Observations</label><textarea id="pgeneral"></textarea></div>
-<div class="field"><label for="pnotes">Other Notes</label><textarea id="pnotes"></textarea></div>
-</div>
-<button class="action" type="submit" id="savePatientBtn">Save Patient</button><button class="secondary" type="button" id="clearForm">Clear Form</button><button class="secondary" type="button" id="cancelEdit" hidden>Cancel Edit</button>
-</form><div id="saveMessage" class="small" aria-live="polite"></div>
+<div><label>Patient Name *</label><input id="pName" required></div><div><label>Age</label><input id="pAge" type="number" min="0"></div>
+<div><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Mobile</label><input id="pMobile" inputmode="tel"></div><div class="wide"><label>Address</label><textarea id="pAddress"></textarea></div>
+<div><label>Registration Date</label><input id="pDate" type="date"></div><div><label>Main Complaint</label><input id="pComplaint"></div><div><label>Onset / Duration</label><input id="pOnset"></div>
+<div class="wide"><label>Present History</label><textarea id="pHistory"></textarea></div><div><label>Previous Treatment</label><textarea id="pPrevious"></textarea></div><div><label>Family History</label><textarea id="pFamily"></textarea></div><div><label>Personal History</label><textarea id="pPersonal"></textarea></div><div><label>General Observations</label><textarea id="pGeneral"></textarea></div><div class="wide"><label>Additional Notes</label><textarea id="pNotes"></textarea></div>
+</div><div class="actions"><button type="submit">Save Patient</button><button type="button" class="secondary" id="clearPatient">Clear Form</button></div>
+</form></section>
+<section id="records" class="panel"><h2>Patient Records</h2><input id="searchPatients" placeholder="Search by patient name, mobile or complaint"><div id="patientList"></div></section>
+<section id="history" class="panel"><h2>Complete Patient History</h2><label>Select Patient</label><select id="historyPatient"><option value="">Choose patient</option></select><div id="historyDetails" class="muted">Select a patient to view complete history and follow-ups.</div></section>
+<section id="followup" class="panel"><h2>Patient Follow-up</h2><div class="grid"><div><label>Select Patient *</label><select id="followPatient"><option value="">Choose patient</option></select></div><div><label>Follow-up Date</label><input id="followDate" type="date"></div><div class="wide"><label>Follow-up Notes</label><textarea id="followNotes" placeholder="Enter follow-up observations"></textarea></div></div><div class="actions"><button id="saveFollow">Save Follow-up</button></div><h3>Previous Follow-ups</h3><div id="followList"></div></section>
+<section id="prescription" class="panel"><h2>Patient Prescription</h2>
+<div class="grid"><div><label>Select Registered Patient</label><select id="rxPatient"><option value="">Choose patient</option></select></div><div><label>Patient Name *</label><input id="rxName"></div><div><label>Age</label><input id="rxAge"></div><div><label>Date</label><input id="rxDate" type="date"></div><div class="wide"><label>Clinical Assessment / Diagnosis</label><textarea id="rxAssessment"></textarea></div></div>
+<h3>Medicines / औषधियाँ</h3><div class="muted">Add one or more medicines. Each medicine has its own potency, dose and duration.</div><div id="medicineRows"></div><div class="actions no-print"><button type="button" id="addMedicine">+ Add Medicine</button></div>
+<div class="grid"><div class="wide"><label>Advice / सलाह</label><textarea id="rxAdvice"></textarea></div></div>
+<div class="actions no-print"><button id="previewRx" type="button">Preview Prescription</button><button id="printRx" type="button" class="secondary">Print / Save PDF</button></div><div id="rxPreview"></div>
 </section>
-
-<section class="panel" id="records">
-<h2>Patient Records</h2><div class="field"><label for="recordSearch">Search name, mobile, complaint or patient ID</label><input id="recordSearch" placeholder="Type to search..."></div><div id="patientList"></div>
-</section>
-
-<section class="panel" id="history">
-<h2>Complete Patient History</h2><div class="field"><label for="historyPatient">Choose patient</label><select id="historyPatient"><option value="">Choose patient</option></select></div><div id="historyDetail" class="empty">Select a patient to view complete history and follow-ups.</div>
-</section>
-
-<section class="panel" id="followup">
-<h2>Patient Follow-up</h2><div class="grid">
-<div class="field"><label for="followPatient">Select Patient</label><select id="followPatient"><option value="">Choose patient</option></select></div>
-<div class="field"><label for="followDate">Follow-up Date</label><input id="followDate" type="date"></div>
-</div><div class="field"><label for="followNotes">Follow-up Notes / Changes / Advice</label><textarea id="followNotes"></textarea></div>
-<button class="action" id="saveFollow">Save Follow-up</button><h3>Previous Follow-ups</h3><div id="followList"></div>
-</section>
-
-<section class="panel" id="rxPanel">
-<h2>PDF / Print Prescription</h2><div class="no-print">
-<div class="grid">
-<div class="field"><label for="rxPatient">Load registered patient</label><select id="rxPatient"><option value="">Choose patient (optional)</option></select></div>
-<div class="field"><label for="rxName">Patient Name</label><input id="rxName"></div><div class="field"><label for="rxAge">Age</label><input id="rxAge"></div><div class="field"><label for="rxDate">Date</label><input id="rxDate" type="date"></div><div class="field"><label for="rxAssessment">Clinical Assessment / Diagnosis</label><input id="rxAssessment"></div>
-<div class="field"><label for="rxMedicine">Medicine</label><input id="rxMedicine"></div><div class="field"><label for="rxPotency">Potency</label><input id="rxPotency" placeholder="e.g. 30C"></div><div class="field"><label for="rxDose">Dose / Instructions</label><input id="rxDose" placeholder="Enter exact prescriber instruction"></div><div class="field"><label for="rxDuration">Duration</label><input id="rxDuration"></div>
-</div><div class="field"><label for="rxAdvice">Advice / Follow-up</label><textarea id="rxAdvice"></textarea></div>
-<button class="action" id="makeRx">Update Preview</button><button class="secondary" onclick="window.print()">Print / Save as PDF</button>
-</div>
-<div id="prescription"><div class="rxhead"><h2>Bhavyansh Homeopathy Clinic</h2><b>Dr. Sunil Kumar Meena | Reg. No. 6728</b><div>Udaipurwati</div><h3>PRESCRIPTION</h3></div>
-<div class="rxline"><b>Patient:</b> <span id="outName">—</span> &nbsp; <b>Age:</b> <span id="outAge">—</span></div><div class="rxline"><b>Date:</b> <span id="outDate">—</span></div><div class="rxline"><b>Clinical Assessment:</b> <span id="outAssessment">—</span></div>
-<h3>Prescription</h3><div class="rxline"><b>Medicine:</b> <span id="outMedicine">—</span></div><div class="rxline"><b>Potency:</b> <span id="outPotency">—</span></div><div class="rxline"><b>Dose / Instructions:</b> <span id="outDose">—</span></div><div class="rxline"><b>Duration:</b> <span id="outDuration">—</span></div><div class="rxline"><b>Advice / Follow-up:</b> <span id="outAdvice">—</span></div>
-<div class="rxfooter"><span>Patient / Guardian Signature: __________</span><span>Doctor's Signature: __________</span></div></div>
-<div class="notice">Clinical safety: Verify assessment, medicine, potency, dose and duration before issuing. This software does not recommend treatment and is not a substitute for appropriate medical assessment or emergency care.</div>
-</section>
-
-<section class="panel" id="backup">
-<h2>Backup / Restore</h2><div class="notice"><b>Important:</b> Patient data is stored in this browser on this device. Export a backup regularly and keep it private. Updating the website code should not erase browser storage, but clearing browser data or changing device/browser may make records unavailable.</div>
-<p>Download a copy of all patient records and follow-ups as a JSON backup.</p><button class="action" id="exportBackup">Download Backup</button>
-<h3>Restore from backup</h3><div class="field"><label for="backupFile">Choose a Bhavyansh backup JSON file</label><input type="file" id="backupFile" accept=".json,application/json"></div><button class="action secondary" id="restoreBackup">Restore Backup</button>
-<p class="small">Restore replaces the records currently stored in this browser. Export your current data first. Only restore a backup file you trust.</p><div id="backupMessage" class="small" aria-live="polite"></div>
-</section>
-
-<section class="panel" id="materia">
-<h2>Materia Medica – Searchable Remedy Catalogue</h2><p class="small">Traditional homeopathic materia medica study notes only. A listing is not evidence that a remedy is effective or safe for a condition.</p>
-<div class="field"><label for="remedySearch">Search remedy name</label><input id="remedySearch" placeholder="Search common or Latin name..."></div><div id="remedyList"></div><div id="remedyDetail"></div>
-<div class="notice">Do not use this catalogue to self-diagnose or delay evidence-based care. Seek urgent medical help for breathing difficulty, chest pain, fainting, severe dehydration, confusion, severe or worsening pain, high/persistent fever, bleeding, or rapidly worsening symptoms.</div>
-</section>
-</main>
-<footer>Bhavyansh Homeopathy Clinic · Version 7.1 · Patient information is stored locally in this browser. Back up regularly.</footer>
+<section id="materia" class="panel"><h2>Materia Medica – Searchable Remedy Catalogue</h2><div class="notice">Traditional homeopathic study notes only. A listing is not evidence that a remedy is effective or safe for a condition. Do not use this catalogue as a substitute for medical assessment.</div><input id="remedySearch" placeholder="Search common name or Latin name"><div id="remedyList"></div></section>
+<section id="backup" class="panel"><h2>Backup / Restore</h2><p>Download a JSON backup of patient records and follow-ups. Keep the file in a safe place.</p><div class="actions"><button id="downloadBackup">Download Backup</button><label class="btn secondary" for="backupFile">Choose Backup File</label><input id="backupFile" type="file" accept=".json,application/json" style="display:none"><button id="restoreBackup" class="danger">Restore Backup</button></div><div class="notice">Restore replaces the patient and follow-up records currently stored in this browser. Download a backup first.</div><p id="backupStatus" class="muted"></p></section>
+<section id="printArea" class="panel"></section>
+</main><footer>Bhavyansh Homeopathy Clinic | Version 7.2</footer>
 <script>
-"use strict";
-// Keep these Version 7.0 storage keys unchanged so existing browser records remain available.
-const PATIENT_KEY="bhavyanshPatients", FOLLOW_KEY="bhavyanshFollowups";
 const $=id=>document.getElementById(id);
-const read=key=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}};
-const write=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
-let patients=read(PATIENT_KEY),followups=read(FOLLOW_KEY);
-const fields=["pname","page","pgender","pmobile","paddress","pdate","pcomplaint","ponset","phistory","ptreatment","pfamily","ppersonal","pgeneral","pnotes"];
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function val(id){return $(id).value.trim()}
-function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="records")renderPatients();if(id==="history")renderHistory();if(id==="followup")renderFollowups();}
-document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-function resetPatientForm(){ $("patientForm").reset();$("editId").value="";$("pdate").value=today();$("formTitle").textContent="Patient Registration";$("savePatientBtn").textContent="Save Patient";$("cancelEdit").hidden=true;}
-function today(){return new Date().toISOString().slice(0,10)}
-$("pdate").value=today();
-$("patientForm").addEventListener("submit",e=>{
- e.preventDefault();const id=$("editId").value;
- const old=patients.find(p=>String(p.id)===String(id));
- const p={...(old||{}),id:id||("p-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),
- name:val("pname"),age:val("page"),gender:val("pgender"),mobile:val("pmobile"),address:val("paddress"),registrationDate:val("pdate")||today(),
- complaint:val("pcomplaint"),onset:val("ponset"),history:val("phistory"),previousTreatment:val("ptreatment"),familyHistory:val("pfamily"),personalHistory:val("ppersonal"),generalObservations:val("pgeneral"),notes:val("pnotes"),created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};
- if(!p.name||!p.complaint)return;
- if(old){patients=patients.map(x=>String(x.id)===String(id)?p:x)}else{patients.unshift(p)}
- try{write(PATIENT_KEY,patients);$("saveMessage").textContent=old?"Patient record updated.":"Patient saved successfully.";resetPatientForm();refreshSelects();renderPatients();}
- catch(err){alert("Could not save. Browser storage may be full. Export a backup and check device storage.");}
-});
-$("clearForm").addEventListener("click",resetPatientForm);$("cancelEdit").addEventListener("click",resetPatientForm);
-function editPatient(id){const p=patients.find(x=>String(x.id)===String(id));if(!p)return;const map={pname:"name",page:"age",pgender:"gender",pmobile:"mobile",paddress:"address",pdate:"registrationDate",pcomplaint:"complaint",ponset:"onset",phistory:"history",ptreatment:"previousTreatment",pfamily:"familyHistory",ppersonal:"personalHistory",pgeneral:"generalObservations",pnotes:"notes"};for(const [field,key] of Object.entries(map))$(field).value=p[key]||"";$("editId").value=p.id;$("formTitle").textContent="Edit Patient Record";$("savePatientBtn").textContent="Update Patient";$("cancelEdit").hidden=false;showTab("registration");window.scrollTo(0,0);}
-function deletePatient(id){if(!confirm("Delete this patient and their follow-up notes from this browser? This cannot be undone unless you have a backup."))return;patients=patients.filter(p=>String(p.id)!==String(id));followups=followups.filter(f=>String(f.patientId)!==String(id));write(PATIENT_KEY,patients);write(FOLLOW_KEY,followups);refreshSelects();renderPatients();renderHistory();renderFollowups();}
-function refreshSelects(){for(const id of ["followPatient","rxPatient","historyPatient"]){const el=$(id),old=el.value,label=id==="rxPatient"?"Choose patient (optional)":"Choose patient";el.innerHTML=`<option value="">${label}</option>`+patients.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.complaint||"")}</option>`).join("");if(patients.some(p=>String(p.id)===String(old)))el.value=old;}}
-function renderPatients(){const q=val("recordSearch").toLowerCase();const list=patients.filter(p=>[p.name,p.mobile,p.complaint,p.id].join(" ").toLowerCase().includes(q));$("patientList").innerHTML=list.length?list.map(p=>`<div class="item"><strong>${esc(p.name)}</strong> <span class="muted">| Age: ${esc(p.age||"—")} | ${esc(p.mobile||"No mobile")}</span><div>Complaint: ${esc(p.complaint||"—")}</div><div class="small">ID: ${esc(p.id)} · Registered: ${esc(p.registrationDate||"—")}</div><button class="secondary" onclick="viewHistory('${esc(p.id)}')">View History</button><button class="secondary" onclick="editPatient('${esc(p.id)}')">Edit</button><button class="secondary" onclick="loadPatient('${esc(p.id)}')">Prescription</button><button class="danger" onclick="deletePatient('${esc(p.id)}')">Delete</button></div>`).join(""):'<div class="empty">No patient records found.</div>';refreshSelects();}
-$("recordSearch").addEventListener("input",renderPatients);
-function historyHTML(p){const entries=[["Patient ID",p.id],["Name",p.name],["Age / Gender",[p.age,p.gender].filter(Boolean).join(" / ")],["Mobile",p.mobile],["Address",p.address],["Registration Date",p.registrationDate],["Chief Complaint",p.complaint],["Onset / Duration",p.onset],["Past / Medical History",p.history],["Previous Treatment",p.previousTreatment],["Family History",p.familyHistory],["Personal History",p.personalHistory],["General Observations",p.generalObservations],["Other Notes",p.notes]];const fs=followups.filter(f=>String(f.patientId)===String(p.id)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return `<div class="item"><h3>${esc(p.name)}</h3>${entries.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v||"—")}</p>`).join("")}<h3>Follow-up History</h3>${fs.length?fs.map(f=>`<div class="rxline"><b>${esc(f.date||"")}</b><br>${esc(f.notes||"")}</div>`).join(""):"<p>No follow-up entries.</p>"}</div>`;}
-function viewHistory(id){$("historyPatient").value=id;renderHistory();showTab("history");}
-function renderHistory(){const p=patients.find(x=>String(x.id)===$("historyPatient").value);$("historyDetail").innerHTML=p?historyHTML(p):'<div class="empty">Select a patient to view complete history and follow-ups.</div>';}
-$("historyPatient").addEventListener("change",renderHistory);
-function renderFollowups(){refreshSelects();const selected=$("followPatient").value;const list=followups.filter(f=>!selected||String(f.patientId)===String(selected)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));$("followList").innerHTML=list.length?list.map(f=>`<div class="item"><strong>${esc(f.patientName||"Patient")}</strong> <span class="muted">${esc(f.date||"")}</span><div>${esc(f.notes||"")}</div></div>`).join(""):'<div class="empty">No follow-up notes yet.</div>';}
-$("followPatient").addEventListener("change",renderFollowups);
-$("saveFollow").addEventListener("click",()=>{const p=patients.find(x=>String(x.id)===$("followPatient").value),notes=val("followNotes");if(!p){alert("Please select a patient.");return}if(!notes){alert("Please enter follow-up notes.");return}followups.push({id:"f-"+Date.now(),patientId:p.id,patientName:p.name,date:val("followDate")||today(),notes});write(FOLLOW_KEY,followups);$("followNotes").value="";renderFollowups();renderHistory();alert("Follow-up saved.");});
-function loadPatient(id){const p=patients.find(x=>String(x.id)===String(id));if(!p)return;$("rxPatient").value=p.id;$("rxName").value=p.name;$("rxAge").value=p.age||"";updateRx();showTab("rxPanel");}
-$("rxPatient").addEventListener("change",()=>{const p=patients.find(x=>String(x.id)===$("rxPatient").value);if(p){$("rxName").value=p.name;$("rxAge").value=p.age||"";updateRx();}});
-$("rxDate").value=today();
-const rxFields={rxName:"outName",rxAge:"outAge",rxDate:"outDate",rxAssessment:"outAssessment",rxMedicine:"outMedicine",rxPotency:"outPotency",rxDose:"outDose",rxDuration:"outDuration",rxAdvice:"outAdvice"};
-function updateRx(){for(const [a,b] of Object.entries(rxFields))$(b).textContent=val(a)||"—";}
-$("makeRx").addEventListener("click",updateRx);Object.keys(rxFields).forEach(id=>$(id).addEventListener("input",updateRx));
-$("exportBackup").addEventListener("click",()=>{const data={app:"Bhavyansh Homeopathy Clinic",version:"7.1",exportedAt:new Date().toISOString(),patients,followups};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Bhavyansh-Clinic-Backup-"+today()+".json";a.click();URL.revokeObjectURL(url);$("backupMessage").textContent="Backup download started. Keep the file in a safe, private location.";});
-$("restoreBackup").addEventListener("click",async()=>{const file=$("backupFile").files[0];if(!file){alert("Please choose a backup JSON file.");return}if(!confirm("Restore will replace the patient records and follow-ups currently stored in this browser. Have you downloaded a backup of current records?"))return;try{const data=JSON.parse(await file.text());const ps=Array.isArray(data)?data:data.patients;const fs=Array.isArray(data.followups)?data.followups:[];if(!Array.isArray(ps))throw new Error("Invalid backup format");if(!ps.every(p=>p&&p.id!==undefined&&p.name!==undefined))throw new Error("Patient data validation failed");patients=ps;followups=fs;write(PATIENT_KEY,patients);write(FOLLOW_KEY,followups);refreshSelects();renderPatients();renderFollowups();renderHistory();$("backupMessage").textContent="Backup restored successfully.";}catch(e){$("backupMessage").textContent="Restore failed: "+e.message;}});
-const remedies=[["Aconitum napellus","Traditional descriptions include sudden onset and fear/restlessness.","Historical materia medica note only; not evidence of clinical benefit."],["Arsenicum album","Traditional descriptions include restlessness and burning sensations.","Not a proven treatment; do not delay medical care."],["Arnica montana","Traditional keynote: soreness and bruised feeling.","Significant injury needs prompt medical assessment."],["Carbo vegetabilis","Traditional descriptions include weakness and bloating.","Breathlessness is an emergency warning sign."],["Ignatia amara","Traditional theme: grief and emotional sensitivity.","Persistent or severe distress deserves appropriate support."],["Lycopodium clavatum","Traditional theme: digestive complaints and bloating.","Persistent vomiting, weight loss or severe pain needs medical review."],["Phosphorus","Traditional descriptions include sensitivity and desire for cold drinks.","Chest pain, bleeding or breathlessness requires urgent care."],["Sulphur","Traditional themes include heat, itching and burning sensations.","A spreading rash, fever or persistent symptoms needs medical assessment."]];
-const moreNames=`Pulsatilla nigricans|Rhus toxicodendron|Apis mellifica|Gelsemium sempervirens|Hepar sulphuris|Mercurius solubilis|Silicea|Sepia|Natrum muriaticum|Chamomilla|Coffea cruda|Drosera|Ipecacuanha|Antimonium tartaricum|China officinalis|Ferrum phosphoricum|Kali carbonicum|Kali bichromicum|Lachesis|Ledum palustre|Ruta graveolens|Hypericum perforatum|Calendula officinalis|Cantharis|Colocynthis|Dulcamara|Eupatorium perfoliatum|Podophyllum|Aethusa cynapium|Abies canadensis|Actaea racemosa|Agaricus muscarius|Adonis vernalis|Aesculus hippocastanum|Baptisia tinctoria|Bovista|Crotalus horridus|Picricum acidum`.split("|");
-function renderRemedies(){const q=val("remedySearch").toLowerCase();const names=[...new Set([...remedies.map(r=>r[0]),...moreNames])].filter(n=>n.toLowerCase().includes(q)).sort();$("remedyList").innerHTML=names.length?names.map(n=>`<div class="item"><b>${esc(n)}</b> <button class="secondary" onclick="showRemedy('${esc(n)}')">View</button></div>`).join(""):'<div class="empty">No matching remedy found.</div>';}
-function showRemedy(n){const r=remedies.find(x=>x[0]===n);$("remedyDetail").innerHTML=r?`<div class="item"><h3>${esc(r[0])}</h3><p><b>Traditional study note:</b> ${esc(r[1])}</p><p><b>Safety:</b> ${esc(r[2])}</p><p class="small">Traditional materia medica information is not proof of effectiveness. No potency or dose is provided.</p></div>`:`<div class="item"><b>${esc(n)}</b><p>Catalogue name only. A source-checked detailed profile has not yet been added. Do not infer indications, potency or dosage from the name alone.</p></div>`;}
-$("remedySearch").addEventListener("input",renderRemedies);
-refreshSelects();renderPatients();renderFollowups();renderRemedies();updateRx();
-</script>
-</body></html>
+const today=()=>new Date().toISOString().slice(0,10);
+let patients=[],followups=[],pendingRestore=null;
+try{patients=JSON.parse(localStorage.getItem('bhavyanshPatients')||'[]')}catch(e){patients=[]}
+try{followups=JSON.parse(localStorage.getItem('bhavyanshFollowups')||'[]')}catch(e){followups=[]}
+function save(){localStorage.setItem('bhavyanshPatients',JSON.stringify(patients));localStorage.setItem('bhavyanshFollowups',JSON.stringify(followups));renderAll()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='records')renderPatients();if(id==='history')renderSelects();if(id==='followup')renderFollowups();if(id==='prescription')renderSelects()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('pDate').value=today();$('followDate').value=today();$('rxDate').value=today();
+function formPatient(){return {id:$('editId').value||('p-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),name:$('pName').value.trim(),age:$('pAge').value,gender:$('pGender').value,mobile:$('pMobile').value,address:$('pAddress').value,registrationDate:$('pDate').value,complaint:$('pComplaint').value,onset:$('pOnset').value,history:$('pHistory').value,previousTreatment:$('pPrevious').value,familyHistory:$('pFamily').value,personalHistory:$('pPersonal').value,generalObservations:$('pGeneral').value,notes:$('pNotes').value,created:new Date().toISOString(),updated:new Date().toISOString()}}
+$('patientForm').addEventListener('submit',e=>{e.preventDefault();let p=formPatient(),i=patients.findIndex(x=>String(x.id)===String(p.id));if(i>=0){p.created=patients[i].created||p.created;patients[i]={...patients[i],...p}}else patients.unshift(p);save();$('patientForm').reset();$('editId').value='';$('pDate').value=today();alert('Patient record saved successfully.')});
+$('clearPatient').onclick=()=>{$('patientForm').reset();$('editId').value='';$('pDate').value=today()};
+function patientName(p){return p.name||'Unnamed patient'}function phone(p){return p.mobile||p.phone||''}
+function renderPatients(){let q=$('searchPatients').value.toLowerCase();let list=patients.filter(p=>[p.name,phone(p),p.complaint].join(' ').toLowerCase().includes(q));$('patientList').innerHTML=list.length?list.map(p=>`<div class="item"><h3>${esc(patientName(p))}</h3><div>Age: ${esc(p.age||'—')} | Mobile: ${esc(phone(p)||'—')}</div><div>Complaint: ${esc(p.complaint||'—')} | Date: ${esc(p.registrationDate||p.date||'—')}</div><div class="actions"><button class="light" onclick="editPatient('${esc(String(p.id))}')">Edit</button><button class="secondary" onclick="useForRx('${esc(String(p.id))}')">Prescription</button><button class="danger" onclick="deletePatient('${esc(String(p.id))}')">Delete</button></div></div>`).join(''):'<p class="muted">No patient records found.</p>'}
+$('searchPatients').addEventListener('input',renderPatients);
+window.editPatient=id=>{let p=patients.find(x=>String(x.id)===String(id));if(!p)return;$('editId').value=p.id;$('pName').value=p.name||'';$('pAge').value=p.age||'';$('pGender').value=p.gender||'';$('pMobile').value=phone(p);$('pAddress').value=p.address||'';$('pDate').value=p.registrationDate||p.date||today();$('pComplaint').value=p.complaint||'';$('pOnset').value=p.onset||'';$('pHistory').value=p.history||'';$('pPrevious').value=p.previousTreatment||'';$('pFamily').value=p.familyHistory||'';$('pPersonal').value=p.personalHistory||'';$('pGeneral').value=p.generalObservations||'';$('pNotes').value=p.notes||'';showTab('registration')};
+window.deletePatient=id=>{if(confirm('Delete this patient record?')){patients=patients.filter(p=>String(p.id)!==String(id));save()}};
+function renderSelects(){let opts='<option value="">Choose patient</option>'+patients.map(p=>`<option value="${esc(String(p.id))}">${esc(patientName(p))} — ${esc(p.age||'')} (${esc(phone(p))})</option>`).join('');['historyPatient','followPatient','rxPatient'].forEach(id=>{let old=$(id).value;$(id).innerHTML=opts;if(patients.some(p=>String(p.id)===old))$(id).value=old})}
+function detail(label,val){return `<p><b>${label}:</b> ${esc(val||'—')}</p>`}
+$('historyPatient').onchange=()=>{let p=patients.find(x=>String(x.id)===$('historyPatient').value);if(!p){$('historyDetails').innerHTML='Select a patient to view complete history.';return}let fs=followups.filter(f=>String(f.patientId)===String(p.id));$('historyDetails').innerHTML=`<div class="item"><h3>${esc(patientName(p))}</h3>${detail('Age',p.age)}${detail('Gender',p.gender)}${detail('Mobile',phone(p))}${detail('Address',p.address)}${detail('Registration date',p.registrationDate||p.date)}${detail('Main complaint',p.complaint)}${detail('Onset / Duration',p.onset)}${detail('Present history',p.history)}${detail('Previous treatment',p.previousTreatment)}${detail('Family history',p.familyHistory)}${detail('Personal history',p.personalHistory)}${detail('General observations',p.generalObservations)}${detail('Additional notes',p.notes)}<h3>Follow-up History</h3>${fs.length?fs.map(f=>detail(f.date,f.notes)).join(''):'<p class="muted">No follow-ups recorded.</p>'}</div>`};
+$('saveFollow').onclick=()=>{let p=patients.find(x=>String(x.id)===$('followPatient').value);if(!p){alert('Please select a patient.');return}if(!$('followNotes').value.trim()){alert('Please enter follow-up notes.');return}followups.unshift({id:'f-'+Date.now(),patientId:p.id,patientName:patientName(p),date:$('followDate').value||today(),notes:$('followNotes').value.trim()});$('followNotes').value='';save();alert('Follow-up saved.')};
+function renderFollowups(){renderSelects();$('followList').innerHTML=followups.length?followups.map(f=>`<div class="item"><b>${esc(f.patientName||'Patient')}</b> — ${esc(f.date||'')}<p>${esc(f.notes||'')}</p></div>`).join(''):'<p class="muted">No follow-ups recorded.</p>'}
+$('rxPatient').onchange=()=>{let p=patients.find(x=>String(x.id)===$('rxPatient').value);if(p){$('rxName').value=patientName(p);$('rxAge').value=p.age||'';$('rxAssessment').value=p.complaint||''}};
+window.useForRx=id=>{showTab('prescription');$('rxPatient').value=id;$('rxPatient').dispatchEvent(new Event('change'))};
+let medCount=0;
+function addMedicine(data={}){medCount++;let d=document.createElement('div');d.className='rxrow';d.innerHTML=`<div class="actions" style="justify-content:space-between;margin:0 0 6px"><b>Medicine ${medCount}</b><button type="button" class="danger no-print removeMed">Remove</button></div><div class="grid"><div><label>Medicine / औषधि</label><input class="medName" value="${esc(data.name||'')}" placeholder="Medicine name"></div><div><label>Potency</label><input class="medPotency" value="${esc(data.potency||'')}" placeholder="e.g. 30C"></div><div><label>Dose</label><input class="medDose" value="${esc(data.dose||'')}" placeholder="As prescribed"></div><div><label>Duration</label><input class="medDuration" value="${esc(data.duration||'')}" placeholder="e.g. 5 days"></div></div>`;d.querySelector('.removeMed').onclick=()=>{d.remove();renumberMeds()};$('medicineRows').appendChild(d);renumberMeds()}
+function renumberMeds(){[...$('medicineRows').children].forEach((x,i)=>x.querySelector('b').textContent='Medicine '+(i+1))}
+$('addMedicine').onclick=()=>addMedicine();addMedicine();
+function collectRx(){return {name:$('rxName').value,age:$('rxAge').value,date:$('rxDate').value,assessment:$('rxAssessment').value,medicines:[...document.querySelectorAll('.rxrow')].map(x=>({name:x.querySelector('.medName').value,potency:x.querySelector('.medPotency').value,dose:x.querySelector('.medDose').value,duration:x.querySelector('.medDuration').value})).filter(m=>m.name||m.potency||m.dose||m.duration),advice:$('rxAdvice').value}}
+function makePreview(r){return `<div class="item" id="rxPaper"><div style="text-align:center"><h2>Bhavyansh Homeopathy Clinic</h2><b>Dr. Sunil Kumar Meena | Reg. No. 6728</b><p>Udaipurwati</p><hr></div><h3 style="text-align:center">Patient Prescription</h3><p><b>Name:</b> ${esc(r.name)} &nbsp; <b>Age:</b> ${esc(r.age)}</p><p><b>Date:</b> ${esc(r.date)}</p><p><b>Clinical Assessment / Diagnosis:</b> ${esc(r.assessment||'—')}</p><h3>Medicine / औषधि</h3><table><thead><tr><th>#</th><th>Medicine</th><th>Potency</th><th>Dose</th><th>Duration</th></tr></thead><tbody>${r.medicines.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.name)}</td><td>${esc(m.potency)}</td><td>${esc(m.dose)}</td><td>${esc(m.duration)}</td></tr>`).join('')}</tbody></table><p><b>Advice / सलाह:</b> ${esc(r.advice||'—')}</p><br><p style="text-align:right;margin-top:40px">Doctor's Signature / चिकित्सक के हस्ताक्षर</p></div>`}
+$('previewRx').onclick=()=>{let r=collectRx();if(!r.name.trim()){alert('Please enter patient name.');return}$('rxPreview').innerHTML=makePreview(r)};
+$('printRx').onclick=()=>{let r=collectRx();if(!r.name.trim()){alert('Please enter patient name.');return}let w=window.open('','_blank');if(!w){alert('Please allow pop-ups to print the prescription.');return}w.document.write(`<!DOCTYPE html><html><head><title>Patient Prescription</title><meta name="viewport" content="width=device-width"><style>body{font-family:Arial;padding:25px;color:#222}h2,h3{text-align:center;color:#176b50}table{width:100%;border-collapse:collapse;margin-top:15px}td,th{border:1px solid #aaa;padding:9px;text-align:left}p{line-height:1.5}@media print{button{display:none}}</style></head><body>${makePreview(r)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+const remedies=[['Aconite','Aconitum napellus','Traditional materia medica study entry.'],['Arnica','Arnica montana','Traditional materia medica study entry.'],['Arsenicum album','Arsenicum album','Traditional materia medica study entry.'],['Carbo veg','Carbo vegetabilis','Traditional materia medica study entry.'],['Ignatia','Ignatia amara','Traditional materia medica study entry.'],['Lycopodium','Lycopodium clavatum','Traditional materia medica study entry.'],['Phosphorus','Phosphorus','Traditional materia medica study entry.'],['Rhus tox','Rhus toxicodendron','Traditional materia medica study entry.'],['Sulphur','Sulphur','Traditional materia medica study entry.']];
+function renderRemedies(){let q=$('remedySearch').value.toLowerCase();let a=remedies.filter(r=>r.join(' ').toLowerCase().includes(q));$('remedyList').innerHTML=a.map(r=>`<div class="item"><b>${esc(r[0])}</b><div class="muted">${esc(r[1])}</div><p>${esc(r[2])}</p></div>`).join('')||'<p>No matching remedy found.</p>'}
+$('remedySearch').oninput=renderRemedies;
+$('downloadBackup').onclick=()=>{let data={app:'Bhavyansh Homeopathy Clinic',version:'7.2',exportedAt:new Date().toISOString(),patients,followups};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bhavyansh-Clinic-Backup.json';a.click();URL.revokeObjectURL(url);$('backupStatus').textContent='Backup download requested. Check your Downloads folder.'};
+$('backupFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d)&&!Array.isArray(d.patients))throw Error('Invalid backup format');pendingRestore={patients:Array.isArray(d)?d:d.patients,followups:Array.isArray(d.followups)?d.followups:[]};$('backupStatus').textContent=`Backup ready: ${pendingRestore.patients.length} patients and ${pendingRestore.followups.length} follow-ups. Tap Restore Backup to continue.`}catch(err){pendingRestore=null;$('backupStatus').textContent='Could not read this backup file. Please select a valid clinic JSON backup.'}};reader.readAsText(f)};
+$('restoreBackup').onclick=()=>{if(!pendingRestore){alert('Please choose a valid backup file first.');return}if(!confirm('Restore will replace the records currently stored in this browser. Continue?'))return;patients=pendingRestore.patients;followups=pendingRestore.followups;save();$('backupStatus').textContent=`Restore complete: ${patients.length} patients and ${followups.length} follow-ups loaded.`;pendingRestore=null;$('backupFile').value='';alert('Backup restored successfully.')};
+function renderAll(){renderPatients();renderSelects();renderFollowups();renderRemedies()}
+renderAll();
+</script></body></html>
