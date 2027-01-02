@@ -1,266 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhavyansh Homeopathy Clinic V6.0</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhavyansh Homeopathy Clinic V7.0</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef4f0;font-family:Arial,sans-serif;color:#222}
-header{background:#176b50;color:white;padding:20px;text-align:center}
-header h2{margin:0 0 7px}
-main{max-width:850px;margin:auto;padding:12px}
-.card{background:white;padding:16px;margin:12px 0;border-radius:10px;box-shadow:0 2px 7px #0001}
-h3{color:#176b50;margin-top:0}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:6px;font-size:15px}
-textarea{min-height:65px}
-button{background:#176b50;color:white;border:0;padding:11px 14px;border-radius:6px;margin:4px;cursor:pointer;font-size:14px}
-.secondary{background:#526575}
-.danger{background:#b53d3d}
-.patient,.item{border:1px solid #ddd;padding:12px;margin:8px 0;border-radius:7px}
-nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{flex:1}
-.small{font-size:12px;color:#555}
-.hidden{display:none}
-hr{border:0;border-top:1px solid #ddd;margin:15px 0}
-@media print{
- header,nav,.no-print,button{display:none!important}
- body{background:white}
- main{padding:0}
- .card{box-shadow:none;border:0}
-}
-</style>
-</head>
+:root{--g:#176b50;--bg:#eef4f0;--ink:#20302a;--muted:#65736c;--line:#dce5df;--red:#b53d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}
+header{background:var(--g);color:white;text-align:center;padding:17px 10px}header h2{margin:0 0 5px}header p{margin:2px}
+main{max-width:950px;margin:auto;padding:12px}nav{display:flex;gap:6px;overflow:auto;padding-bottom:12px}
+button{border:0;border-radius:7px;padding:10px 13px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;margin:3px}
+nav button{white-space:nowrap;background:#fff;color:var(--g);border:1px solid var(--line)}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #173d2a0c}
+h3{color:var(--g);margin:0 0 12px}h4{margin:12px 0 6px}
+label{display:block;font-weight:600;font-size:13px;margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #bdcbc2;border-radius:7px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:65px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.secondary{background:#526575}.danger{background:var(--red)}.light{background:#e8f1eb;color:var(--g);border:1px solid var(--line)}
+.hidden{display:none!important}.item{border:1px solid var(--line);border-radius:8px;padding:11px;margin:8px 0}
+.item strong{color:var(--g)}.small{font-size:12px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:4px}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}.notice{background:#fff7df;border-left:4px solid #d7a62b;padding:10px;border-radius:5px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding:9px}}
+@media print{body{background:#fff}header,nav,footer,.no-print,main>.card:not(#rxPaper){display:none!important}#rxPaper{display:block!important;box-shadow:none;border:0;padding:0}}
+</style></head>
 <body>
-<header>
-<h2>Bhavyansh Homeopathy Clinic</h2>
-Dr. Sunil Kumar Meena | Reg. No. 6728
-<p>Udaipurwati</p>
-<b>Clinic Management Software V6.0</b>
-</header>
+<header><h2>Bhavyansh Homeopathy Clinic</h2><p><b>Dr. Sunil Kumar Meena</b> | Reg. No. 6728</p><p>Udaipurwati</p><p class="small" style="color:#e6f4eb">Clinic Management Software – Version 7.0</p></header>
 <main>
 <nav class="no-print">
-<button onclick="show('registration')">Registration</button>
-<button onclick="show('records')">Patients</button>
-<button onclick="show('followup')">Follow-up</button>
-<button onclick="show('prescription')">Prescription</button>
-<button onclick="show('backup')">Backup</button>
+<button onclick="tab('register')">Patient Registration</button><button onclick="tab('records')">Patient Records</button><button onclick="tab('history')">Complete History</button><button onclick="tab('follow')">Follow-up</button><button onclick="tab('rx')">PDF Prescription</button><button onclick="tab('materia')">Materia Medica</button><button onclick="tab('backup')">Backup / Restore</button>
 </nav>
-
-<section id="registration" class="card">
-<h3>1. Patient Registration</h3>
-<input id="pname" placeholder="Patient name">
-<input id="page" type="number" placeholder="Age">
-<input id="pmobile" placeholder="Mobile number">
-<select id="pgender">
-<option value="">Gender</option>
-<option>Male</option><option>Female</option><option>Other</option>
-</select>
-<textarea id="complaint" placeholder="Chief complaints"></textarea>
-<textarea id="history" placeholder="Past / Medical history"></textarea>
-<textarea id="family" placeholder="Family history"></textarea>
-<button onclick="savePatient()">Save Patient</button>
-<button class="secondary" onclick="clearPatient()">Clear</button>
-<p id="regmsg"></p>
-</section>
-
-<section id="records" class="card hidden">
-<h3>2. Patient Records</h3>
-<input id="search" placeholder="Search patient by name or mobile" oninput="showPatients()">
-<div id="patientlist"></div>
-</section>
-
-<section id="followup" class="card hidden">
-<h3>3. Patient Follow-up</h3>
-<select id="followpatient"></select>
-<label>Follow-up date</label>
-<input id="fdate" type="date">
-<textarea id="fnotes" placeholder="Patient progress / complaints"></textarea>
-<button onclick="saveFollowup()">Save Follow-up</button>
-<div id="followlist"></div>
-</section>
-
-<section id="prescription" class="card hidden">
-<h3>4. Patient Prescription</h3>
-<select id="rxpatient"></select>
-<label>Prescription date</label>
-<input id="rxdate" type="date">
-<label>Medicine name</label>
-<input id="medicine" placeholder="Medicine name">
-<label>Potency</label>
-<input id="potency" placeholder="e.g. 30C">
-<label>Dose / मात्रा</label>
-<input id="dose" placeholder="e.g. 5 pills TDS">
-<label>Duration</label>
-<input id="duration" placeholder="e.g. As prescribed">
-<textarea id="advice" placeholder="Advice / सलाह"></textarea>
-<label>Prescription language</label>
-<select id="language">
-<option value="both">Hindi + English</option>
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-</select>
-<button onclick="makePrescription()">Preview Prescription</button>
-<div id="rxpreview"></div>
-</section>
-
-<section id="backup" class="card hidden">
-<h3>5. Backup & Restore</h3>
-<p>Download your clinic data as a backup file.</p>
-<button onclick="downloadBackup()">Download Backup</button>
-<hr>
-<p>Restore data from a previously downloaded backup.</p>
-<input type="file" id="backupfile" accept=".json,application/json">
-<button onclick="restoreBackup()">Restore Backup</button>
-<p class="small">Restoring replaces the current clinic data. Download a backup first.</p>
-</section>
-
-<section class="card">
-<h3>About</h3>
-<p>Bhavyansh Homeopathy Clinic – Version 6.0</p>
-<p class="small">Patient information is stored locally in this browser. It is not automatically synced to another device or cloud.</p>
-</section>
-</main>
-
+<section id="register" class="tab card"><h3>Patient Registration / मरीज पंजीकरण</h3><input type="hidden" id="editId">
+<div class="grid"><div><label>Patient Name *</label><input id="pName"></div><div><label>Age</label><input id="pAge" type="number" min="0"></div><div><label>Mobile</label><input id="pMobile" inputmode="tel"></div><div><label>Gender</label><select id="pGender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+<label>Address</label><textarea id="pAddress"></textarea><label>Chief Complaint / मुख्य शिकायत</label><textarea id="pComplaint"></textarea><label>Medical History / पूर्व चिकित्सा इतिहास</label><textarea id="pHistory"></textarea>
+<button onclick="savePatient()">Save Patient</button><button class="secondary" onclick="clearPatient()">Clear</button><p class="small">Records are stored in this browser on this device. Keep regular JSON backups.</p></section>
+<section id="records" class="tab card hidden"><h3>Patient Records</h3><input id="search" placeholder="Search name, mobile or complaint..." oninput="renderPatients()"><div id="patientList"></div></section>
+<section id="history" class="tab card hidden"><h3>Complete Patient History</h3><label>Select Patient</label><select id="historyPatient" onchange="renderHistory()"></select><div id="historyContent"><p class="small">Select a patient to see registration, prescriptions and follow-ups.</p></div></section>
+<section id="follow" class="tab card hidden"><h3>Follow-up / फॉलो-अप</h3><label>Select Patient</label><select id="fPatient"></select><div class="grid"><div><label>Follow-up Date</label><input id="fDate" type="date"></div><div><label>Next Review Date / अगली तारीख</label><input id="fNext" type="date"></div></div><label>Progress / वर्तमान स्थिति</label><textarea id="fProgress"></textarea><label>Advice / सलाह</label><textarea id="fAdvice"></textarea><button onclick="saveFollow()">Save Follow-up</button><hr><h4>Upcoming / Due Reminders</h4><div id="reminders"></div><h4>Follow-up Notes</h4><div id="followList"></div></section>
+<section id="rx" class="tab card"><h3 class="no-print">PDF Prescription / पर्ची बनाएं</h3><div class="no-print">
+<label>Select Patient</label><select id="rxPatient" onchange="fillPatientRx()"></select>
+<div class="grid"><div><label>Patient Name</label><input id="rxName"></div><div><label>Age</label><input id="rxAge"></div><div><label>Mobile</label><input id="rxMobile"></div><div><label>Date</label><input id="rxDate" type="date"></div></div>
+<label>Medicine / औषधि</label><input id="rxMedicine" placeholder="Medicine name"><div class="grid"><div><label>Potency</label><input id="rxPotency" placeholder="e.g. 30C"></div><div><label>Dose</label><input id="rxDose" placeholder="e.g. 5 pills TDS"></div><div><label>Duration</label><input id="rxDuration"></div></div><label>Advice / सलाह</label><textarea id="rxAdvice"></textarea>
+<button onclick="savePrescription()">Save Prescription to History</button><button onclick="printRx()">Print / Save PDF</button><button class="secondary" onclick="clearRx()">Clear</button>
+<p class="small">Use your phone's print menu and choose “Save as PDF”. Save Prescription to History before leaving this page.</p></div>
+<div id="rxPaper"><h2 style="text-align:center;color:#176b50">Bhavyansh Homeopathy Clinic</h2><p style="text-align:center;margin:3px">Dr. Sunil Kumar Meena | Reg. No. 6728</p><p style="text-align:center;margin:3px">Udaipurwati</p><hr><h3 style="text-align:center">Patient Prescription</h3>
+<p><b>Name:</b> <span id="oName">—</span> &nbsp; <b>Age:</b> <span id="oAge">—</span></p><p><b>Mobile:</b> <span id="oMobile">—</span> &nbsp; <b>Date:</b> <span id="oDate">—</span></p><hr><h3>Medicine / औषधि</h3><p><b>Medicine:</b> <span id="oMedicine">—</span></p><p><b>Potency:</b> <span id="oPotency">—</span></p><p><b>Dose:</b> <span id="oDose">—</span></p><p><b>Duration:</b> <span id="oDuration">—</span></p><p><b>Advice / सलाह:</b> <span id="oAdvice">—</span></p><br><br><p style="text-align:right">Doctor's Signature / चिकित्सक के हस्ताक्षर</p></div></section>
+<section id="materia" class="tab card hidden"><h3>Materia Medica – Remedy Catalogue</h3><p class="small">Traditional homeopathic study notes only. Listing a remedy is not evidence that it is effective or safe for a condition.</p><input id="remedySearch" placeholder="Search remedy..." oninput="renderRemedies()"><div id="remedyList"></div></section>
+<section id="backup" class="tab card hidden"><h3>Backup / Restore</h3><p>Download your patients, follow-ups and prescription history as a JSON file. Store it safely.</p><button onclick="backup()">Download Backup</button><hr><h4>Restore Backup</h4><p class="small">Restoring replaces current records. Make a backup first.</p><input type="file" id="backupFile" accept=".json,application/json"><button class="danger" onclick="restore()">Restore Backup</button><p id="backupMsg" class="small"></p><button class="secondary" onclick="storageInfo()">Check Saved Records</button><p id="info" class="small"></p></section>
+<footer>Bhavyansh Homeopathy Clinic | Version 7.0</footer></main>
 <script>
-const KEY="bhavyansh_clinic_v6";
-let db={patients:[],followups:[]};
-
-function load(){
-try{
-let d=JSON.parse(localStorage.getItem(KEY));
-if(d&&Array.isArray(d.patients)&&Array.isArray(d.followups))db=d;
-}catch(e){}
-refresh();
-}
-function save(){
-localStorage.setItem(KEY,JSON.stringify(db));
-refresh();
-}
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-if(id==="records")showPatients();
-refresh();
-}
-function clearPatient(){
-["pname","page","pmobile","complaint","history","family"].forEach(x=>document.getElementById(x).value="");
-document.getElementById("pgender").value="";
-}
-function savePatient(){
-let name=pname.value.trim();
-if(!name){alert("Enter patient name");return}
-db.patients.push({
-id:Date.now().toString(),name,age:page.value,
-mobile:pmobile.value,gender:pgender.value,
-complaint:complaint.value,history:history.value,
-family:family.value,date:new Date().toLocaleDateString()
-});
-save();clearPatient();
-regmsg.textContent="Patient saved successfully!";
-}
-function showPatients(){
-let q=(search.value||"").toLowerCase();
-patientlist.innerHTML="";
-db.patients.filter(p=>(p.name+" "+p.mobile).toLowerCase().includes(q)).forEach(p=>{
-let d=document.createElement("div");d.className="patient";
-let title=document.createElement("b");
-title.textContent=p.name+" | Age: "+(p.age||"-");
-let details=document.createElement("p");
-details.textContent="Mobile: "+(p.mobile||"-")+" | "+p.gender;
-let c=document.createElement("p");c.textContent="Complaint: "+(p.complaint||"-");
-let h=document.createElement("p");h.textContent="History: "+(p.history||"-");
-let f=document.createElement("p");f.textContent="Family history: "+(p.family||"-");
-let btn=document.createElement("button");btn.textContent="Use for Prescription";
-btn.onclick=()=>{rxpatient.value=p.id;show("prescription")};
-let del=document.createElement("button");del.textContent="Delete";del.className="danger";
-del.onclick=()=>{if(confirm("Delete this patient and their follow-ups?")){db.patients=db.patients.filter(x=>x.id!==p.id);db.followups=db.followups.filter(x=>x.pid!==p.id);save();showPatients()}};
-d.append(title,details,c,h,f,btn,del);patientlist.appendChild(d);
-});
-}
-function refresh(){
-["followpatient","rxpatient"].forEach(id=>{
-let el=document.getElementById(id);
-if(!el)return;
-let old=el.value;
-el.innerHTML='<option value="">Select Patient</option>';
-db.patients.forEach(p=>{
-let o=document.createElement("option");
-o.value=p.id;o.textContent=p.name+" ("+p.age+")";el.appendChild(o);
-});
-if(db.patients.some(p=>p.id===old))el.value=old;
-});
-let list=document.getElementById("followlist");
-if(list){
-list.innerHTML="";
-db.followups.slice().reverse().forEach(f=>{
-let p=db.patients.find(x=>x.id===f.pid);
-let d=document.createElement("div");d.className="item";
-d.textContent=(p?p.name:"Patient")+" | "+f.date+" | "+f.notes;
-list.appendChild(d);
-});
-}
-}
-function saveFollowup(){
-if(!followpatient.value){alert("Select patient");return}
-db.followups.push({pid:followpatient.value,date:fdate.value||new Date().toISOString().slice(0,10),notes:fnotes.value});
-save();fnotes.value="";alert("Follow-up saved");
-}
-function makePrescription(){
-let p=db.patients.find(x=>x.id===rxpatient.value);
-if(!p){alert("Select patient");return}
-let lang=language.value;
-let hindi=lang==="hi"||lang==="both";
-let english=lang==="en"||lang==="both";
-let out=document.getElementById("rxpreview");
-out.innerHTML="";
-let add=(tag,txt)=>{
-let e=document.createElement(tag);e.textContent=txt;out.appendChild(e);
-};
-add("h2","Bhavyansh Homeopathy Clinic");
-add("p","Dr. Sunil Kumar Meena | Reg. No. 6728 | Udaipurwati");
-add("hr","");
-add("h3","Patient Prescription");
-add("p","Name: "+p.name+" | Age: "+p.age);
-add("p","Mobile: "+p.mobile);
-add("p","Date: "+(rxdate.value||new Date().toLocaleDateString()));
-add("hr","");
-add("h3","Medicine / औषधि");
-add("p","Medicine: "+medicine.value);
-add("p","Potency: "+potency.value);
-add("p","Dose: "+dose.value);
-add("p","Duration: "+duration.value);
-if(english)add("p","Advice: "+advice.value);
-if(hindi)add("p","सलाह: "+advice.value);
-add("hr","");
-add("p","Doctor's Signature / चिकित्सक के हस्ताक्षर");
-let b=document.createElement("button");
-b.textContent="Print / Save PDF";b.className="no-print";
-b.onclick=()=>window.print();out.appendChild(b);
-}
-function downloadBackup(){
-let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="Bhavyansh-Clinic-Backup.json";
-a.click();URL.revokeObjectURL(a.href);
-}
-function restoreBackup(){
-let file=backupfile.files[0];
-if(!file){alert("Select backup file");return}
-if(!confirm("Restore will replace current data. Continue?"))return;
-let r=new FileReader();
-r.onload=()=>{
-try{
-let d=JSON.parse(r.result);
-if(!d||!Array.isArray(d.patients)||!Array.isArray(d.followups))throw Error();
-db=d;save();alert("Backup restored successfully");
-}catch(e){alert("Invalid backup file")}
-};
-r.readAsText(file);
-}
-load();
-</script>
-</body>
-</html>
+const KEY='bhavyanshClinicV6Data';let db={patients:[],followups:[],prescriptions:[]};
+function load(){try{let raw=localStorage.getItem(KEY);if(raw){let d=JSON.parse(raw);db={patients:Array.isArray(d.patients)?d.patients:[],followups:Array.isArray(d.followups)?d.followups:[],prescriptions:Array.isArray(d.prescriptions)?d.prescriptions:[]};}}catch(e){alert('Could not read saved records. Please do not clear browser data.');}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function id(){return 'P'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function v(x){return document.getElementById(x).value.trim()}function set(x,y){document.getElementById(x).value=y||''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function tab(x){document.querySelectorAll('.tab').forEach(e=>e.classList.add('hidden'));document.getElementById(x).classList.remove('hidden');if(x==='records')renderPatients();if(x==='history')renderHistory();if(x==='follow')renderFollow();syncSelects()}
+function clearPatient(){['editId','pName','pAge','pMobile','pAddress','pComplaint','pHistory','pGender'].forEach(x=>set(x,''))}
+function savePatient(){let name=v('pName');if(!name){alert('Enter patient name.');return}let pid=v('editId')||id(),old=db.patients.find(p=>p.id===pid);let p={id:pid,name,age:v('pAge'),mobile:v('pMobile'),gender:v('pGender'),address:v('pAddress'),complaint:v('pComplaint'),history:v('pHistory'),created:old?.created||new Date().toISOString(),updated:new Date().toISOString()};let i=db.patients.findIndex(p=>p.id===pid);if(i<0)db.patients.unshift(p);else db.patients[i]=p;save();clearPatient();syncSelects();alert('Patient saved.');renderPatients()}
+function renderPatients(){let q=(document.getElementById('search')?.value||'').toLowerCase();let a=db.patients.filter(p=>[p.name,p.mobile,p.complaint].join(' ').toLowerCase().includes(q));document.getElementById('patientList').innerHTML=a.map(p=>`<div class="item"><strong>${esc(p.name)}</strong> | Age: ${esc(p.age||'—')} | ${esc(p.mobile||'—')}<br>${esc(p.complaint||'No complaint')}<div class="actions"><button class="light" onclick="edit('${p.id}')">Edit</button><button class="light" onclick="openHistory('${p.id}')">History</button><button class="light" onclick="openRx('${p.id}')">Prescription</button><button class="danger" onclick="delPatient('${p.id}')">Delete</button></div></div>`).join('')||'<p class="small">No patient records.</p>'}
+function edit(pid){let p=db.patients.find(x=>x.id===pid);if(!p)return;tab('register');set('editId',p.id);set('pName',p.name);set('pAge',p.age);set('pMobile',p.mobile);set('pGender',p.gender);set('pAddress',p.address);set('pComplaint',p.complaint);set('pHistory',p.history)}
+function delPatient(pid){if(!confirm('Delete patient and linked history?'))return;db.patients=db.patients.filter(p=>p.id!==pid);db.followups=db.followups.filter(f=>f.patientId!==pid);db.prescriptions=db.prescriptions.filter(r=>r.patientId!==pid);save();renderPatients();syncSelects()}
+function syncSelects(){let options='<option value="">Choose patient</option>'+db.patients.map(p=>`<option value="${p.id}">${esc(p.name)}${p.age?' – '+esc(p.age):''}</option>`).join('');['historyPatient','fPatient','rxPatient'].forEach(x=>{let el=document.getElementById(x);if(!el)return;let old=el.value;el.innerHTML=options;if(db.patients.some(p=>p.id===old))el.value=old})}
+function openHistory(pid){tab('history');set('historyPatient',pid);renderHistory()}
+function renderHistory(){let pid=v('historyPatient'),p=db.patients.find(x=>x.id===pid),el=document.getElementById('historyContent');if(!p){el.innerHTML='<p class="small">Select a patient.</p>';return}let fs=db.followups.filter(x=>x.patientId===pid),rs=db.prescriptions.filter(x=>x.patientId===pid);el.innerHTML=`<div class="item"><h4>Registration Details</h4><b>${esc(p.name)}</b><p>Age: ${esc(p.age||'—')} | Mobile: ${esc(p.mobile||'—')} | Gender: ${esc(p.gender||'—')}</p><p>Address: ${esc(p.address||'—')}</p><p>Chief complaint: ${esc(p.complaint||'—')}</p><p>Medical history: ${esc(p.history||'—')}</p><p class="small">Registered: ${esc((p.created||'').slice(0,10))}</p></div><h4>Prescription History (${rs.length})</h4>${rs.map(r=>`<div class="item"><b>${esc(r.date)}</b><p>${esc(r.medicine)} | ${esc(r.potency)} | ${esc(r.dose)} | ${esc(r.duration)}</p><p>${esc(r.advice)}</p><button class="light" onclick="loadRx('${r.id}')">View / Reprint</button></div>`).join('')||'<p class="small">No saved prescriptions.</p>'}<h4>Follow-up History (${fs.length})</h4>${fs.map(f=>`<div class="item"><b>${esc(f.date)}</b><p>${esc(f.progress)}</p><p>${esc(f.advice)}</p><p class="small">Next review: ${esc(f.next||'Not set')}</p></div>`).join('')||'<p class="small">No follow-up notes.</p>'}`}
+function saveFollow(){let pid=v('fPatient'),progress=v('fProgress');if(!pid||!progress){alert('Select a patient and enter progress.');return}db.followups.unshift({id:id(),patientId:pid,date:v('fDate')||today(),next:v('fNext'),progress,advice:v('fAdvice')});save();set('fProgress','');set('fAdvice','');renderFollow();alert('Follow-up saved.')}
+function renderFollow(){let pid=v('fPatient'),fs=db.followups.filter(f=>!pid||f.patientId===pid);document.getElementById('followList').innerHTML=fs.map(f=>{let p=db.patients.find(x=>x.id===f.patientId);return `<div class="item"><b>${esc(p?.name||'Patient')}</b> | ${esc(f.date)}<p>${esc(f.progress)}</p><p>${esc(f.advice)}</p><p class="small">Next review: ${esc(f.next||'Not set')}</p></div>`}).join('')||'<p class="small">No follow-ups.</p>';let due=db.followups.filter(f=>f.next&&f.next>=today()).sort((a,b)=>a.next.localeCompare(b.next));document.getElementById('reminders').innerHTML=due.map(f=>{let p=db.patients.find(x=>x.id===f.patientId);return `<div class="item"><b>${esc(p?.name||'Patient')}</b> – ${esc(f.next)} ${f.next===today()?'(Today)':''}</div>`}).join('')||'<p class="small">No upcoming reminders recorded.</p>'}
+function openRx(pid){tab('rx');set('rxPatient',pid);fillPatientRx()}
+function fillPatientRx(){let p=db.patients.find(x=>x.id===v('rxPatient'));if(p){set('rxName',p.name);set('rxAge',p.age);set('rxMobile',p.mobile);syncRx()}}
+function rxData(){return {id:id(),patientId:v('rxPatient'),name:v('rxName'),age:v('rxAge'),mobile:v('rxMobile'),date:v('rxDate')||today(),medicine:v('rxMedicine'),potency:v('rxPotency'),dose:v('rxDose'),duration:v('rxDuration'),advice:v('rxAdvice')}}
+function savePrescription(){let pid=v('rxPatient');if(!pid){alert('Select a registered patient to save prescription history.');return}if(!v('rxMedicine')){alert('Enter medicine name.');return}let r=rxData();db.prescriptions.unshift(r);save();alert('Prescription saved to patient history.');}
+function loadRx(rid){let r=db.prescriptions.find(x=>x.id===rid);if(!r)return;tab('rx');set('rxPatient',r.patientId);set('rxName',r.name);set('rxAge',r.age);set('rxMobile',r.mobile);set('rxDate',r.date);set('rxMedicine',r.medicine);set('rxPotency',r.potency);set('rxDose',r.dose);set('rxDuration',r.duration);set('rxAdvice',r.advice);syncRx()}
+function syncRx(){[['rxName','oName'],['rxAge','oAge'],['rxMobile','oMobile'],['rxDate','oDate'],['rxMedicine','oMedicine'],['rxPotency','oPotency'],['rxDose','oDose'],['rxDuration','oDuration'],['rxAdvice','oAdvice']].forEach(([a,b])=>document.getElementById(b).textContent=v(a)||'—')}
+function printRx(){syncRx();window.print()}
+function clearRx(){['rxPatient','rxName','rxAge','rxMobile','rxMedicine','rxPotency','rxDose','rxDuration','rxAdvice'].forEach(x=>set(x,''));set('rxDate',today());syncRx()}
+const remedies=[['Aconitum napellus','Traditional notes: sudden onset after fright or exposure; restlessness and fear are described.'],['Arnica montana','Traditional notes: bruised, sore feeling after injury or overexertion.'],['Arsenicum album','Traditional notes: restlessness, anxiety and burning pains are commonly described.'],['Carbo vegetabilis','Traditional notes: bloating, fullness and desire for air or fanning.'],['Ignatia amara','Traditional notes: grief, emotional sensitivity, sighing and lump-in-throat sensation.'],['Lycopodium clavatum','Traditional notes: bloating and digestive complaints; symptoms are traditionally described as worse later in the day.'],['Phosphorus','Traditional notes: thirst for cold drinks, burning sensations and desire for company are described.'],['Rhus toxicodendron','Traditional notes: stiffness on first movement with improvement after continued movement is described.'],['Sulphur','Traditional notes: heat, itching and burning sensations are commonly listed in traditional texts.']];
+function renderRemedies(){let q=v('remedySearch').toLowerCase();document.getElementById('remedyList').innerHTML=remedies.filter(r=>r.join(' ').toLowerCase().includes(q)).map(r=>`<div class="item"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join('')||'<p>No remedy found.</p>'}
+function backup(){let data={app:'Bhavyansh Homeopathy Clinic',version:'7.0',exportedAt:new Date().toISOString(),patients:db.patients,followups:db.followups,prescriptions:db.prescriptions};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bhavyansh-Clinic-V7-Backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);setTimeout(()=>document.getElementById('backupMsg').textContent='Backup download requested. Check Downloads.',100)}
+function restore(){let file=document.getElementById('backupFile').files[0];if(!file){alert('Choose a JSON backup file.');return}let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d.patients)||!Array.isArray(d.followups))throw 0;if(!confirm('Restore will replace current records in this browser. Continue?'))return;db={patients:d.patients,followups:d.followups,prescriptions:Array.isArray(d.prescriptions)?d.prescriptions:[]};save();syncSelects();document.getElementById('backupMsg').textContent='Backup restored. Patients: '+db.patients.length+'.';}catch(e){alert('Invalid clinic backup file.')}};reader.readAsText(file)}
+function storageInfo(){document.getElementById('info').textContent=`Patients: ${db.patients.length} | Follow-ups: ${db.followups.length} | Prescriptions: ${db.prescriptions.length}`}
+load();set('rxDate',today());set('fDate',today());syncSelects();syncRx();renderRemedies();document.getElementById('fPatient').addEventListener('change',renderFollow);['rxName','rxAge','rxMobile','rxDate','rxMedicine','rxPotency','rxDose','rxDuration','rxAdvice'].forEach(x=>document.getElementById(x).addEventListener('input',syncRx));
+</script></body></html>
