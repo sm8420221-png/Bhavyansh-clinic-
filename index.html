@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhavyansh Homeopathy Clinic V7.15</title>
+<title>Bhavyansh Homeopathy Clinic V7.16</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f0;font-family:Arial,sans-serif;color:#24312b}
 header{background:#176b50;color:#fff;padding:18px 14px;text-align:center}header h1{font-size:22px;margin:0 0 7px}header p{margin:4px 0;font-size:14px}
@@ -26,7 +26,7 @@ footer{text-align:center;color:#65756b;padding:20px;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>Bhavyansh Homeopathy Clinic</h1><p><b>Dr. Sunil Kumar Meena</b> | Reg. No. 6728</p><p>Udaipurwati | Clinic Management Software – Version 7.15</p></header>
+<header><h1>Bhavyansh Homeopathy Clinic</h1><p><b>Dr. Sunil Kumar Meena</b> | Reg. No. 6728</p><p>Udaipurwati | Clinic Management Software – Version 7.16</p></header>
 <nav class="no-print">
 <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="registration">Registration</button><button data-tab="records">Patient Records</button><button data-tab="history">Complete History</button><button data-tab="followup">Follow-up</button><button data-tab="prescription">PDF Prescription</button><button data-tab="materia">Materia Medica</button><button data-tab="medicineLibrary">Medicine Library</button><button data-tab="repertory">Repertory</button><button data-tab="backup">Backup / Restore</button>
 </nav>
@@ -69,7 +69,7 @@ footer{text-align:center;color:#65756b;padding:20px;font-size:12px}
 <section id="repertory" class="panel"><h2>Repertory / लक्षण एवं रूब्रिक खोज</h2><div class="notice">Educational repertory-style study tool. The rubric associations below are simplified illustrative study prompts, not validated clinical recommendations. Do not select or prescribe a remedy from this tool alone.</div><div class="grid"><div class="wide"><label>Search symptom or rubric / लक्षण खोजें</label><input id="rubricSearch" placeholder="e.g. grief, thirst, motion, stomach, chill"></div><div><label>Case / patient note (optional)</label><input id="caseLabel" placeholder="Case title or patient code"></div></div><div id="rubricList"></div><h3>Selected rubrics / चुने हुए लक्षण</h3><div id="selectedRubrics" class="muted">No rubrics selected.</div><div class="actions"><button type="button" id="clearRubrics" class="secondary">Clear selection</button><button type="button" id="analyseRubrics">Create study comparison</button></div><div id="repertoryReport"></div><h3>Saved study worksheets / सहेजी गई अध्ययन रिपोर्ट</h3><div id="savedStudyList" class="muted">No saved study worksheets.</div></section>
 <section id="backup" class="panel"><h2>Backup / Restore</h2><p>Download a JSON backup of patient records and follow-ups. Keep the file in a safe place.</p><div class="actions"><button id="downloadBackup">Download JSON Backup</button><button type="button" class="secondary" id="exportPatientsCsv">Export Patient List (CSV)</button><label class="btn secondary" for="backupFile">Choose Backup File</label><input id="backupFile" type="file" accept=".json,application/json" style="display:none"><button id="restoreBackup" class="danger">Restore Backup</button></div><div class="notice">Restore replaces the patient and follow-up records currently stored in this browser. Download a backup first. CSV export contains the patient list only; JSON backup includes patient and follow-up records.</div><p id="backupStatus" class="muted"></p></section>
 <section id="printArea" class="panel"></section>
-</main><footer>Bhavyansh Homeopathy Clinic | Version 7.15</footer>
+</main><footer>Bhavyansh Homeopathy Clinic | Version 7.16</footer>
 <script>
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -106,7 +106,7 @@ window.useForRx=id=>{showTab('prescription');$('rxPatient').value=id;$('rxPatien
 let medCount=0;
 function addMedicine(data={}){medCount++;let d=document.createElement('div');d.className='rxrow';d.innerHTML=`<div class="actions" style="justify-content:space-between;margin:0 0 6px"><b>Medicine ${medCount}</b><button type="button" class="danger no-print removeMed">Remove</button></div><div class="grid"><div><label>Medicine / औषधि</label><input class="medName" list="medicineNameOptions" value="${esc(data.name||'')}" placeholder="Medicine name"><datalist id="medicineNameOptions">${remedies.map(r=>`<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('')}</datalist></div><div><label>Potency</label><input class="medPotency" value="${esc(data.potency||'')}" placeholder="e.g. 30C"></div><div><label>Dose</label><input class="medDose" value="${esc(data.dose||'')}" placeholder="As prescribed"></div><div><label>Duration</label><input class="medDuration" value="${esc(data.duration||'')}" placeholder="e.g. 5 days"></div></div>`;d.querySelector('.removeMed').onclick=()=>{d.remove();renumberMeds()};$('medicineRows').appendChild(d);renumberMeds()}
 function renumberMeds(){[...$('medicineRows').children].forEach((x,i)=>x.querySelector('b').textContent='Medicine '+(i+1))}
-$('addMedicine').onclick=()=>addMedicine();addMedicine();
+$('addMedicine').onclick=()=>addMedicine();
 function collectRx(){return {patientId:$('rxPatient').value,number:$('rxNumber').value,name:$('rxName').value,age:$('rxAge').value,date:$('rxDate').value,assessment:$('rxAssessment').value,signature:$('rxSignature').value,adviceHi:$('rxAdviceHi').value,medicines:[...document.querySelectorAll('.rxrow')].map(x=>({name:x.querySelector('.medName').value,potency:x.querySelector('.medPotency').value,dose:x.querySelector('.medDose').value,duration:x.querySelector('.medDuration').value})).filter(m=>m.name||m.potency||m.dose||m.duration),advice:$('rxAdvice').value}}
 let savedRxNumber='';
 function savePrescriptionToHistory(showMessage=true){let r=collectRx();let p=patients.find(x=>String(x.id)===String(r.patientId));if(!p){alert('Please select a registered patient before saving to history.');return false}if(!r.name.trim()){alert('Please enter patient name.');return false}if(!r.number){alert('Prescription number is missing. Please reload the prescription form.');return false}if(!Array.isArray(p.prescriptions))p.prescriptions=[];let entry={...r,savedAt:new Date().toISOString()};let existing=p.prescriptions.findIndex(x=>String(x.number)===String(r.number));if(existing>=0)p.prescriptions[existing]=entry;else p.prescriptions.unshift(entry);try{localStorage.setItem('bhavyanshPatients',JSON.stringify(patients));let check=JSON.parse(localStorage.getItem('bhavyanshPatients')||'[]');let savedPatient=check.find(x=>String(x.id)===String(r.patientId));if(!savedPatient||!Array.isArray(savedPatient.prescriptions)||!savedPatient.prescriptions.some(x=>String(x.number)===String(r.number))){throw new Error('Verification failed')}patients=check;p=savedPatient}catch(err){alert('Could not verify the saved prescription. Please download a backup and check available browser storage.');return false}savedRxNumber=r.number;renderAll();$('historyPatient').value=String(p.id);renderHistory();$('rxSaveStatus').textContent='Verified and saved to '+patientName(p)+' history: '+r.number;if(showMessage)alert('Prescription saved and verified in '+patientName(p)+' Complete Patient History.');return true}
@@ -146,6 +146,8 @@ const remedies=[
 ['Veratrum album','Veratrum album','Traditional study themes: cold sweat, collapse-like weakness and severe vomiting/diarrhoea.','Mind: restlessness may be described.','Particulars: gastrointestinal symptoms in traditional texts.','Safety: collapse, severe diarrhoea or dehydration are urgent medical concerns.'],
 ['Aesculus','Aesculus hippocastanum','Traditional study themes: backache and haemorrhoidal discomfort.','Mind: not a defining keynote in this short entry.','Particulars: rectal and lower-back topics.','Safety: rectal bleeding should be medically assessed.']
 ];
+// Remedies are now initialized, so the first prescription medicine row can be safely created.
+addMedicine();
 function renderRemedies(){let q=$('remedySearch').value.toLowerCase();let a=remedies.filter(r=>r.join(' ').toLowerCase().includes(q));$('remedyList').innerHTML=a.map((r,i)=>`<div class="item"><h3>${esc(r[0])}</h3><div class="muted"><i>${esc(r[1])}</i></div><p>${esc(r[2])}</p><p><b>Mind / मानसिक:</b> ${esc(r[3].replace('Mind: ',''))}</p><p><b>Physical / शारीरिक:</b> ${esc(r[4].replace('Particulars: ','').replace('General: ','').replace('Safety: ','Safety: '))}</p><p><b>Modalities / विशेषताएँ:</b> ${esc(r[5]||'See a reliable materia medica reference.')}</p></div>`).join('')||'<p>No matching remedy found.</p>'}
 $('remedySearch').oninput=renderRemedies;
 function renderMedicineLibrary(){
@@ -210,9 +212,19 @@ const STUDY_STORAGE_KEY='bhavyanshSavedStudyWorksheets';
 function readSavedStudies(){try{const v=JSON.parse(localStorage.getItem(STUDY_STORAGE_KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function renderSavedStudies(){
  const items=readSavedStudies();
- $('savedStudyList').innerHTML=items.length?items.slice().reverse().map(x=>`<div class="item"><b>${esc(x.caseName||'Untitled case')}</b><div class="muted">${esc(x.date||'')} · ${(x.rubrics||[]).length} rubrics</div><button type="button" class="secondary" data-study-open="${esc(x.id)}">View saved summary</button></div>`).join(''):'<p class="muted">No saved study worksheets.</p>';
- document.querySelectorAll('[data-study-open]').forEach(b=>b.onclick=()=>{const x=readSavedStudies().find(z=>z.id===b.dataset.studyOpen);if(!x)return;$('repertoryReport').innerHTML=`<div class="item"><h3>Saved study — ${esc(x.caseName)}</h3><p>${esc(x.date)}</p>${(x.rubrics||[]).map(r=>`<p><b>${esc(r[0])} — ${esc(r[1])}</b><br>Traditional study associations: ${esc(r[2])}<br>${esc(r[3])}</p>`).join('')}<p class="muted">Educational use only; not a diagnosis or treatment recommendation.</p></div>`});
+ $('savedStudyList').innerHTML=items.length?items.slice().reverse().map(x=>`<div class="item"><b>${esc(x.caseName||'Untitled case')}</b><div class="muted">${esc(x.date||'')} · ${(Array.isArray(x.rubrics)?x.rubrics.length:0)} rubrics</div><button type="button" class="secondary" data-study-open="${esc(String(x.id||''))}">View saved summary</button></div>`).join(''):'<p class="muted">No saved study worksheets.</p>';
 }
+// One delegated listener remains active even after the saved-worksheet list is re-rendered.
+$('savedStudyList').onclick=(event)=>{
+ const button=event.target.closest('[data-study-open]');
+ if(!button)return;
+ const id=button.dataset.studyOpen;
+ const item=readSavedStudies().find(z=>String(z.id)===String(id));
+ if(!item){$('repertoryReport').innerHTML='<p class="muted">Saved worksheet not found. Refresh the saved worksheet list and try again.</p>';return;}
+ const rubrics=Array.isArray(item.rubrics)?item.rubrics:[];
+ $('repertoryReport').innerHTML=`<div class="item"><h3>Saved study — ${esc(item.caseName||'Untitled case')}</h3><p><b>Date:</b> ${esc(item.date||'')}</p><p><b>Selected rubrics:</b> ${rubrics.length}</p>${rubrics.map(r=>Array.isArray(r)?`<p><b>${esc(r[0]||'')} — ${esc(r[1]||'')}</b><br>Traditional study associations: ${esc(r[2]||'')}<br><span class="muted">${esc(r[3]||'')}</span></p>`:'').join('')}<p class="muted">Educational use only; not a diagnosis or treatment recommendation.</p></div>`;
+ $('repertoryReport').scrollIntoView({behavior:'smooth',block:'start'});
+};
 
 $('analyseRubrics').onclick=()=>{
  if(!selectedRubrics.length){alert('Please select at least one rubric.');return}
@@ -240,7 +252,7 @@ $('analyseRubrics').onclick=()=>{
   w.document.close();
  };
 };
-$('downloadBackup').onclick=()=>{let data={app:'Bhavyansh Homeopathy Clinic',version:'7.15',exportedAt:new Date().toISOString(),patients,followups};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bhavyansh-Clinic-Backup.json';a.click();URL.revokeObjectURL(url);$('backupStatus').textContent='Backup download requested. Check your Downloads folder.'};
+$('downloadBackup').onclick=()=>{let data={app:'Bhavyansh Homeopathy Clinic',version:'7.16',exportedAt:new Date().toISOString(),patients,followups};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bhavyansh-Clinic-Backup.json';a.click();URL.revokeObjectURL(url);$('backupStatus').textContent='Backup download requested. Check your Downloads folder.'};
 $('backupFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d)&&!Array.isArray(d.patients))throw Error('Invalid backup format');pendingRestore={patients:Array.isArray(d)?d:d.patients,followups:Array.isArray(d.followups)?d.followups:[]};$('backupStatus').textContent=`Backup ready: ${pendingRestore.patients.length} patients and ${pendingRestore.followups.length} follow-ups. Tap Restore Backup to continue.`}catch(err){pendingRestore=null;$('backupStatus').textContent='Could not read this backup file. Please select a valid clinic JSON backup.'}};reader.readAsText(f)};
 $('restoreBackup').onclick=()=>{if(!pendingRestore){alert('Please choose a valid backup file first.');return}if(!confirm('Restore will replace the records currently stored in this browser. Continue?'))return;patients=pendingRestore.patients;followups=pendingRestore.followups;save();$('backupStatus').textContent=`Restore complete: ${patients.length} patients and ${followups.length} follow-ups loaded.`;pendingRestore=null;$('backupFile').value='';alert('Backup restored successfully.')};
 function renderDashboard(){
