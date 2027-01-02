@@ -1,10 +1,10 @@
-.
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhavyansh Clinic V5</title>
+<title>Bhavyansh Homeopathy Clinic V5.1</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#eef4f0;font-family:Arial,sans-serif;color:#26372e}
@@ -38,11 +38,10 @@ body *{visibility:hidden}
 <h2>Bhavyansh Homeopathy Clinic</h2>
 Dr. Sunil Kumar Meena | Reg. No. 6728
 <p>Udaipurwati</p>
-<strong>Version 5.0</strong>
+<strong>Version 5.1</strong>
 </header>
 
 <main>
-
 <div class="card no-print">
 <div class="tabs">
 <button onclick="section('registration')">Registration</button>
@@ -62,6 +61,7 @@ Dr. Sunil Kumar Meena | Reg. No. 6728
 <input id="mobile" type="tel" placeholder="Mobile Number">
 <textarea id="complaint" placeholder="Chief Complaint"></textarea>
 <button onclick="savePatient()">Save Patient</button>
+<button class="secondary" onclick="cancelEdit()" id="cancelEditBtn" hidden>Cancel Edit</button>
 <p id="saveMsg"></p>
 </section>
 
@@ -93,11 +93,9 @@ Dr. Sunil Kumar Meena | Reg. No. 6728
 <input id="rxMobile" placeholder="Mobile Number">
 <input id="rxDate" type="date">
 <textarea id="rxComplaint" placeholder="Diagnosis / Chief Complaint"></textarea>
-
 <h3>Medicines</h3>
 <div id="medicineList"></div>
 <button class="secondary" onclick="addMedicine()">+ Add Medicine</button>
-
 <textarea id="rxAdvice" placeholder="Advice / Instructions"></textarea>
 <select id="rxLanguage">
 <option value="en">English Prescription</option>
@@ -125,22 +123,31 @@ Dr. Sunil Kumar Meena | Reg. No. 6728
 
 <section id="backup" class="card" hidden>
 <h3>7. Backup and Restore</h3>
-<p>Download your patient, follow-up and prescription records.</p>
+<p>Download patient, follow-up and prescription records.</p>
 <button onclick="exportData()">Download Backup</button>
 <hr>
-<p>Restore records from a previously downloaded JSON backup.</p>
+<p>Restore from a previously downloaded JSON backup.</p>
 <input type="file" id="backupFile" accept=".json,application/json">
 <button onclick="restoreData()">Restore Backup</button>
-<p class="small">Restore replaces the current local records. Download a backup first.</p>
+<p class="small">Restore replaces current local records. Download a backup first.</p>
 </section>
-
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-let patients=JSON.parse(localStorage.getItem("bhavyanshPatients")||"[]");
-let followups=JSON.parse(localStorage.getItem("bhavyanshFollowups")||"[]");
-let prescriptions=JSON.parse(localStorage.getItem("bhavyanshPrescriptions")||"[]");
+
+function readStore(key){
+try{
+let value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(e){return [];}
+}
+
+let patients=readStore("bhavyanshPatients");
+let followups=readStore("bhavyanshFollowups");
+let prescriptions=readStore("bhavyanshPrescriptions");
+let editingPatientId=null;
+let medCount=0;
 
 function persist(){
 localStorage.setItem("bhavyanshPatients",JSON.stringify(patients));
@@ -171,18 +178,81 @@ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.g
 
 function savePatient(){
 let name=$("pname").value.trim();
+let age=$("age").value;
+let mobile=$("mobile").value.trim();
+let complaint=$("complaint").value.trim();
+
 if(!name){alert("Enter patient name");return;}
+
+let duplicate=patients.find(p=>
+p.id!==editingPatientId &&
+((mobile && p.mobile && p.mobile===mobile) ||
+(name.toLowerCase()===String(p.name).toLowerCase() &&
+String(age)===String(p.age)))
+);
+
+if(duplicate){
+if(!confirm("A similar patient already exists: "+duplicate.name+
+". Save this as a separate patient anyway?"))return;
+}
+
+if(editingPatientId!==null){
+let p=patients.find(x=>x.id===editingPatientId);
+if(!p)return;
+p.name=name;
+p.age=age;
+p.mobile=mobile;
+p.complaint=complaint;
+$("saveMsg").innerText="Patient details updated successfully!";
+editingPatientId=null;
+$("cancelEditBtn").hidden=true;
+}else{
 patients.push({
-id:Date.now(),name,
-age:$("age").value,
-mobile:$("mobile").value.trim(),
-complaint:$("complaint").value.trim(),
-date:today()
+id:Date.now(),name,age,mobile,complaint,date:today()
 });
+$("saveMsg").innerText="New patient saved successfully!";
+}
+
 persist();
-$("saveMsg").innerText="Patient saved successfully!";
 ["pname","age","mobile","complaint"].forEach(id=>$(id).value="");
 updateDropdowns();
+showPatients();
+}
+
+function editPatient(id){
+let p=patients.find(x=>x.id===id);
+if(!p)return;
+editingPatientId=id;
+$("pname").value=p.name||"";
+$("age").value=p.age||"";
+$("mobile").value=p.mobile||"";
+$("complaint").value=p.complaint||"";
+$("saveMsg").innerText="Editing patient: "+p.name;
+$("cancelEditBtn").hidden=false;
+section("registration");
+}
+
+function cancelEdit(){
+editingPatientId=null;
+["pname","age","mobile","complaint"].forEach(id=>$(id).value="");
+$("saveMsg").innerText="";
+$("cancelEditBtn").hidden=true;
+}
+
+function deletePatient(id){
+let p=patients.find(x=>x.id===id);
+if(!p)return;
+if(!confirm("Delete "+p.name+" and all linked follow-ups and prescriptions? This cannot be undone. Make sure you have a backup."))return;
+
+patients=patients.filter(x=>x.id!==id);
+followups=followups.filter(x=>x.patientId!==id);
+prescriptions=prescriptions.filter(x=>x.patientId!==id);
+persist();
+updateDropdowns();
+showPatients();
+showFollowups();
+showHistory();
+alert("Patient and linked records deleted.");
 }
 
 function showPatients(){
@@ -195,7 +265,9 @@ $("patientList").innerHTML=patients.filter(p=>
 <p>Mobile: ${safe(p.mobile)} | Complaint: ${safe(p.complaint)}</p>
 <p class="small">Registered: ${safe(p.date)}</p>
 <button onclick="usePatient(${p.id})">Use Patient</button>
+<button class="secondary" onclick="editPatient(${p.id})">Edit</button>
 <button class="secondary" onclick="showPatientHistory(${p.id})">View History</button>
+<button class="danger" onclick="deletePatient(${p.id})">Delete</button>
 </div>`).join("")||"No patients found.";
 }
 
@@ -217,7 +289,7 @@ $("rxPatient").innerHTML=opts;
 function loadRxPatient(){
 let p=patients.find(x=>String(x.id)===$("rxPatient").value);
 if(!p)return;
-$("rxName").value=p.name;
+$("rxName").value=p.name||"";
 $("rxAge").value=p.age||"";
 $("rxMobile").value=p.mobile||"";
 $("rxComplaint").value=p.complaint||"";
@@ -250,12 +322,16 @@ return `<div class="item"><strong>${safe(p?p.name:"Patient")}</strong>
 
 function showPatientHistory(id){
 let p=patients.find(x=>x.id===id);
+if(!p)return;
 let fs=followups.filter(f=>f.patientId===id);
 let ps=prescriptions.filter(r=>r.patientId===id);
-alert("Patient: "+p.name+"\nFollow-ups: "+fs.length+"\nPrescriptions: "+ps.length);
+let lines="Patient: "+p.name+"\n\nFollow-ups:\n";
+lines+=fs.map(f=>f.date+" – "+f.notes+" | Next visit: "+(f.nextVisit||"Not set")).join("\n")||"None";
+lines+="\n\nPrescriptions:\n";
+lines+=ps.map(r=>r.date+" – "+r.complaint+" ("+(r.medicines||[]).length+" medicines)").join("\n")||"None";
+alert(lines);
 }
 
-let medCount=0;
 function addMedicine(m={}){
 medCount++;
 let id=medCount;
@@ -347,11 +423,11 @@ ${r.medicines.map((m,i)=>`
 function showHistory(){
 let q=$("historySearch").value.toLowerCase();
 $("historyList").innerHTML=prescriptions.slice().reverse()
-.filter(r=>r.name.toLowerCase().includes(q))
+.filter(r=>String(r.name||"").toLowerCase().includes(q))
 .map(r=>`<div class="item">
 <strong>${safe(r.name)}</strong> | ${safe(r.date)}
 <p>${safe(r.complaint)}</p>
-<p>${r.medicines.length} medicine(s)</p>
+<p>${(r.medicines||[]).length} medicine(s)</p>
 <button onclick="loadPrescription(${r.id})">View Prescription</button>
 </div>`).join("")||"No prescription history found.";
 }
@@ -361,21 +437,21 @@ let r=prescriptions.find(x=>x.id===id);
 if(!r)return;
 section("rx");
 $("rxPatient").value=r.patientId||"";
-$("rxName").value=r.name;
-$("rxAge").value=r.age;
-$("rxMobile").value=r.mobile;
-$("rxDate").value=r.date;
-$("rxComplaint").value=r.complaint;
-$("rxAdvice").value=r.advice;
+$("rxName").value=r.name||"";
+$("rxAge").value=r.age||"";
+$("rxMobile").value=r.mobile||"";
+$("rxDate").value=r.date||today();
+$("rxComplaint").value=r.complaint||"";
+$("rxAdvice").value=r.advice||"";
 $("rxLanguage").value=r.language||"en";
 $("medicineList").innerHTML="";
 medCount=0;
-r.medicines.forEach(m=>addMedicine(m));
+(r.medicines||[]).forEach(m=>addMedicine(m));
 previewPrescription();
 }
 
 const remedies=[
-["Aconitum napellus","Sudden onset; fear and restlessness."],
+["Aconitum napellus","Traditional notes include sudden complaints, fear and restlessness."],
 ["Arnica montana","Traditional notes include bruised sensations."],
 ["Arsenicum album","Traditional notes include restlessness and burning sensations."],
 ["Belladonna","Traditional notes include sudden and intense symptoms."],
@@ -397,12 +473,12 @@ $("remedyList").innerHTML=remedies.filter(r=>r.join(" ").toLowerCase().includes(
 }
 
 function exportData(){
-let data={version:5,patients,followups,prescriptions};
+let data={version:5.1,patients,followups,prescriptions};
 let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
 let url=URL.createObjectURL(blob);
 let a=document.createElement("a");
 a.href=url;
-a.download="Bhavyansh_Clinic_V5_Backup.json";
+a.download="Bhavyansh_Clinic_V5_1_Backup.json";
 a.click();
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
